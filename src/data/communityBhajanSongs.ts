@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T14:40:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T14:55:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -595,6 +595,36 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 91,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-21',
+    title: 'விழி கிடைக்குமா அபய கரம் கிடைக்குமா',
+    normalized_title: 'விழி கிடைக்குமா அபய கரம் கிடைக்குமா',
+    category_id: 'cat-general',
+    lyrics: `சத்குரு மகராஜ் கி ஜெய்
+
+விழி கிடைக்குமா அபய கரம் கிடைக்குமா
+குரு நாதன் சரணத்தில் நிழல் கிடைக்குமா (விழி)
+
+அலை மீது அலையாக துயர் வந்து சேரும் போது
+அஞ்சாதே எனும் குரலை செவி கேட்குமா (விழி)
+
+நங்கூரம் போல் குருநாதன் கடை விழி இருக்க இந்த
+சம்சார புயல் கண்டு மனம் அஞ்சுமா
+நிஜமான அன்பு வைத்து எனதெல்லாம் அடியில் வைத்து
+உன் விழியோர படகில் எனக்கிடம் கிடைக்குமா (விழி)
+
+கோடி ஜன்மம் நான் எடுப்பேன் குரு உந்தன் அருள் இருந்தால்
+உனக்கென்றே உனக்காக எனை ஆக்குவேன்
+நினைக்காத துன்பம் பல எனை வந்து சேரும் போது
+நினைத்தாலே அபயம் தரும் கரம் கிடைக்குமா (விழி)`,
+    author: 'பாரம்பரிய குரு பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 92,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
