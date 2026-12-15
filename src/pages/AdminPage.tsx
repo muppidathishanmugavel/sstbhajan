@@ -622,14 +622,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     setBannerErr('');
     setBannerMsg('');
-    setGoogleSheetApiUrl(sheetUrlInput);
-    setBannerMsg(
-      sheetUrlInput.trim()
-        ? 'Google Sheet இணைப்பு முகவரி சேமிக்கப்பட்டது.'
-        : 'Google Sheet இணைப்பு நீக்கப்பட்டது (உள்ளூர் ஆஃப்லைன் முறையில் இயங்கும்).'
-    );
-    await onRefreshData();
-    await loadAdminQueues();
+    try {
+      setGoogleSheetApiUrl(sheetUrlInput);
+      setBannerMsg(
+        sheetUrlInput.trim()
+          ? 'Google Sheet இணைப்பு முகவரி சேமிக்கப்பட்டது.'
+          : 'Google Sheet இணைப்பு நீக்கப்பட்டது (உள்ளூர் ஆஃப்லைன் முறையில் இயங்கும்).'
+      );
+      await onRefreshData();
+      await loadAdminQueues();
+    } catch (err) {
+      setBannerErr(err instanceof Error ? err.message : 'தவறான URL.');
+    }
   };
 
   const handlePushAllToGoogleSheet = async () => {

@@ -43,19 +43,31 @@ export function getGoogleSheetApiUrl(): string {
   return ENV_SHEET_URL.trim();
 }
 
+export function isValidAppsScriptUrl(url: string): boolean {
+  const clean = url.trim();
+  return (
+    clean.startsWith('https://script.google.com/macros/s/') ||
+    clean.startsWith('https://script.googleusercontent.com/')
+  );
+}
+
 export function setGoogleSheetApiUrl(url: string): void {
   if (typeof window === 'undefined') return;
   const clean = url.trim();
-  if (clean) {
-    window.localStorage.setItem(LS_SHEET_URL_KEY, clean);
-  } else {
+  if (!clean) {
     window.localStorage.removeItem(LS_SHEET_URL_KEY);
+    return;
   }
+  if (!isValidAppsScriptUrl(clean)) {
+    throw new Error(
+      'தவறான URL! Google Drive / Google Sheet இணைப்பை அல்ல; Apps Script → Deploy → Web app மூலம் கிடைக்கும் "https://script.google.com/macros/s/.../exec" URL-ஐ மட்டும் உள்ளிடவும்.'
+    );
+  }
+  window.localStorage.setItem(LS_SHEET_URL_KEY, clean);
 }
 
 export function isGoogleSheetConfigured(): boolean {
-  const url = getGoogleSheetApiUrl();
-  return Boolean(url && url.startsWith('https://'));
+  return isValidAppsScriptUrl(getGoogleSheetApiUrl());
 }
 
 async function sha256Hex(text: string): Promise<string> {
@@ -78,12 +90,36 @@ async function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
+async function safeParseJson<T>(res: Response, sourceLabel: string): Promise<T> {
+  const raw = await res.text();
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    throw new Error(`${sourceLabel}: வெற்றுப் பதில் கிடைத்தது.`);
+  }
+  if (trimmed.startsWith('<')) {
+    throw new Error(
+      `${sourceLabel}: JSON-க்குப் பதிலாக HTML பக்கம் கிடைத்தது. Apps Script Deploy-இல் "Who has access: Anyone" என உள்ளதா மற்றும் "/exec" Web App URL சரியாக உள்ளதா எனச் சரிபார்க்கவும்.`
+    );
+  }
+  try {
+    return JSON.parse(trimmed) as T;
+  } catch {
+    throw new Error(`${sourceLabel}: செல்லாத JSON பதில்.`);
+  }
+}
+
 async function callGoogleSheetPost<T = Record<string, unknown>>(
   action: string,
   body: Record<string, unknown>
 ): Promise<T> {
   const url = getGoogleSheetApiUrl();
   if (!url) throw new Error('Google Sheet Web App URL அமைக்கப்படவில்லை.');
+
+  if (url.includes('docs.google.com/spreadsheets')) {
+    throw new Error(
+      'இது Google Sheet URL ஆகும். Apps Script → Deploy → Web app வழியாகக் கிடைக்கும் "https://script.google.com/macros/s/.../exec" URL-ஐப் பயன்படுத்தவும்.'
+    );
+  }
 
   const res = await fetch(url, {
     method: 'POST',
@@ -95,7 +131,7 @@ async function callGoogleSheetPost<T = Record<string, unknown>>(
     throw new Error(`Google Sheet இணைப்புப் பிழை (${res.status})`);
   }
 
-  const data = (await res.json()) as { ok: boolean; error?: string } & T;
+  const data = await safeParseJson<{ ok: boolean; error?: string } & T>(res, 'Google Sheet');
   if (!data.ok) {
     throw new Error(data.error || 'Google Sheet செயல்பாடு தோல்வியடைந்தது.');
   }
@@ -129,12 +165,12 @@ export async function loadBookData(preferCloud = true): Promise<SyncResult> {
   try {
     const res = await fetch(`${sheetUrl}?action=getBookData`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const payload = (await res.json()) as {
+    const payload = await safeParseJson<{
       ok: boolean;
       categories?: Category[];
       songs?: Song[];
       error?: string;
-    };
+    }>(res, 'Google Sheet');
     if (!payload.ok) throw new Error(payload.error || 'Google Sheet error');
 
     if (payload.categories && payload.categories.length > 0) {
@@ -485,15 +521,21 @@ export async function signInAdmin(passcode: string): Promise<{ mode: string }> {
         body: JSON.stringify({ passcode: clean }),
       });
       if (apiRes.ok) {
-        const data = (await apiRes.json()) as { ok: boolean; configured?: boolean };
-        if (data.configured) {
-          if (data.ok) {
-            const hash = await sha256Hex(clean);
-            await setMetaLocal('admin_passcode_hash', hash);
-            window.sessionStorage.setItem(SS_ADMIN_PASSCODE_KEY, clean);
-            return { mode: 'Vercel Admin' };
+        const contentType = apiRes.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await safeParseJson<{ ok: boolean; configured?: boolean }>(
+            apiRes,
+            'Vercel Admin'
+          );
+          if (data.configured) {
+            if (data.ok) {
+              const hash = await sha256Hex(clean);
+              await setMetaLocal('admin_passcode_hash', hash);
+              window.sessionStorage.setItem(SS_ADMIN_PASSCODE_KEY, clean);
+              return { mode: 'Vercel Admin' };
+            }
+            throw new Error('தவறான நிர்வாகி கடவுச்சொல்.');
           }
-          throw new Error('தவறான நிர்வாகி கடவுச்சொல்.');
         }
       } else if (apiRes.status === 401) {
         throw new Error('தவறான நிர்வாகி கடவுச்சொல்.');
