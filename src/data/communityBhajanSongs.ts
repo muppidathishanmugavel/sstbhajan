@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-16T05:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-16T05:30:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -2918,6 +2918,38 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 130,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-60',
+    title: 'காவடி கொண்டு பழனி மலை வரும் நேரமே',
+    normalized_title: 'காவடி கொண்டு பழனி மலை வரும் நேரமே',
+    category_id: 'cat-murugan',
+    lyrics: `காவடி கொண்டு பழனி மலை வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+கந்தசாமி கதிர்காமம் வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+ஸ்வாமிநாதன் ஸ்வாமிமலை வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+செந்தில்நாதன் திருச்செந்தூர் வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+தணிகாசலன் தணிகைமலை வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+காவடி கொண்டு பழனி மலை வரும் நேரமே
+அரோஹரா அரோஹரா ஆராவாரமே
+
+வெற்றிவேல் முருகனுக்கு ... அரோஹரா!`,
+    author: 'பாரம்பரிய முருகன் பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 131,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
