@@ -318,12 +318,12 @@ function sendDailyEveningEmailReminders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var rows = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS));
   var appUrl = 'https://sstbhajan.vercel.app';
-  var subject = 'SST BHAJAN – மாலை 7 மணி பஜனைப் பாடல்கள் நினைவூட்டல்';
+  var subject = 'Sri Bhakti – தினசரி பஜனைப் பாடல்கள் நினைவூட்டல்';
   var body =
     'வணக்கம்!\n\n' +
-    'மாலை 7 மணி வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
+    'இன்றைய வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க Sri Bhakti டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
     appUrl +
-    '\n\n— சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை';
+    '\n\n— Sri Bhakti';
 
   for (var i = 0; i < rows.length; i++) {
     var email = String(rows[i].email || '').trim();
@@ -640,12 +640,12 @@ function sendDailyEveningEmailReminders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var rows = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS));
   var appUrl = 'https://sstbhajan.vercel.app';
-  var subject = 'SST BHAJAN – மாலை 7 மணி பஜனைப் பாடல்கள் நினைவூட்டல்';
+  var subject = 'Sri Bhakti – தினசரி பஜனைப் பாடல்கள் நினைவூட்டல்';
   var body =
     'வணக்கம்!\n\n' +
-    'மாலை 7 மணி வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
+    'இன்றைய வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க Sri Bhakti டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
     appUrl +
-    '\n\n— சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை';
+    '\n\n— Sri Bhakti';
 
   for (var i = 0; i < rows.length; i++) {
     var email = String(rows[i].email || '').trim();

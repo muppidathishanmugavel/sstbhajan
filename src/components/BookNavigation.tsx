@@ -11,6 +11,7 @@ import {
   Menu,
   MessageSquarePlus,
   Search,
+  Settings,
   ShieldCheck,
   Sparkles,
   Wifi,
@@ -59,6 +60,7 @@ export const BookNavigation: React.FC<BookNavigationProps> = ({
     { id: 'contribute', label: 'புதிய பாடல்களைச் சேர்க்க', icon: <FilePlus2 className="w-4 h-4" /> },
     { id: 'suggest', label: 'பாடலைப் பரிந்துரைக்க', icon: <MessageSquarePlus className="w-4 h-4" /> },
     { id: 'offline', label: 'ஆஃப்லைன் புத்தகம்', icon: <Download className="w-4 h-4" /> },
+    { id: 'settings', label: 'அமைப்புகள் (நினைவூட்டல்)', icon: <Settings className="w-4 h-4" /> },
     { id: 'about', label: 'எங்களைப் பற்றி', icon: <Info className="w-4 h-4" /> },
   ];
 
@@ -137,6 +139,20 @@ export const BookNavigation: React.FC<BookNavigationProps> = ({
                 <span>தொடர்க</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => handleNav('settings')}
+              className={`p-2 rounded-lg border transition-colors shrink-0 ${
+                currentRoute === 'settings'
+                  ? 'bg-[#5B1A18] text-[#F8E7BD] border-[#5B1A18]'
+                  : 'border-[#C6922C]/70 bg-[#FDF9F0] hover:bg-[#F3E6CA] text-[#5B1A18]'
+              }`}
+              aria-label="அமைப்புகள் (நினைவூட்டல் நேரம்)"
+              title="அமைப்புகள் (நினைவூட்டல் நேரம்)"
+            >
+              <Settings className="w-5 h-5" />
+            </button>
 
             <button
               type="button"

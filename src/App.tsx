@@ -31,7 +31,7 @@ import {
 import { BookNavigation } from './components/BookNavigation';
 import { BookReader } from './components/BookReader';
 import { InstallReminderModal } from './components/InstallReminderModal';
-import { startDaily7PmScheduler } from './lib/notifications';
+import { startDailyReminderScheduler } from './lib/notifications';
 import { HomeCoverPage } from './pages/HomeCoverPage';
 import {
   AllSongsSearchPage,
@@ -42,6 +42,7 @@ import {
 import { ContributePage } from './pages/ContributePage';
 import { SuggestPage } from './pages/SuggestPage';
 import { OfflineBookPage } from './pages/OfflineBookPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 
@@ -108,7 +109,7 @@ export function App() {
   useEffect(() => {
     let mounted = true;
     let promptTimer: number | undefined;
-    const stopScheduler = startDaily7PmScheduler();
+    const stopScheduler = startDailyReminderScheduler();
 
     (async () => {
       try {
@@ -414,6 +415,14 @@ export function App() {
           />
         )}
 
+        {route === 'settings' && (
+          <SettingsPage
+            canInstallPwa={canInstallPwa}
+            onTriggerNativeInstall={handleTriggerNativeInstall}
+            onOpenInstallRegisterModal={() => setShowInstallModal(true)}
+          />
+        )}
+
         {route === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
         {route === 'admin' && (
@@ -467,10 +476,10 @@ export function App() {
           </span>
           <button
             type="button"
-            onClick={() => setShowInstallModal(true)}
+            onClick={() => handleNavigate('settings')}
             className="text-[#5B1A18] hover:underline font-semibold"
           >
-            செயலி நிறுவல் & மாலை 7 மணி நினைவூட்டல்
+            அமைப்புகள் (நினைவூட்டல்)
           </button>
           <button
             type="button"

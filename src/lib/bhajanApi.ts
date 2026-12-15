@@ -724,6 +724,7 @@ export async function registerAppSubscriber(params: {
   district?: string;
   installed_pwa: boolean;
   notification_enabled: boolean;
+  preferred_time?: string;
   push_subscription_json?: string;
 }): Promise<{ queuedOffline: boolean }> {
   const cleanEmail = params.email.trim().toLowerCase();
@@ -743,7 +744,7 @@ export async function registerAppSubscriber(params: {
     district: params.district?.trim() || '',
     installed_pwa: params.installed_pwa,
     notification_enabled: params.notification_enabled,
-    preferred_time: '19:00',
+    preferred_time: params.preferred_time || '19:00',
     push_subscription_json: params.push_subscription_json || '',
     device_info: deviceInfo,
     created_at: now,
@@ -770,7 +771,7 @@ export async function registerAppSubscriber(params: {
     await callGoogleSheetPost('registerSubscriber', { payload: record });
     return { queuedOffline: false };
   } catch {
-    // Queue locally so temporary network/deployment hiccups don't block PWA install & 7 PM reminder
+    // Queue locally so temporary network/deployment hiccups don't block PWA install & reminder setup
     await addOutboxItemLocal({
       id,
       kind: 'subscriber',
@@ -778,6 +779,61 @@ export async function registerAppSubscriber(params: {
       created_at: now,
     });
     return { queuedOffline: true };
+  }
+}
+
+export async function updateSubscriberReminderPrefs(params: {
+  notification_enabled: boolean;
+  preferred_time: string;
+  push_subscription_json?: string;
+}): Promise<void> {
+  const email = await getMetaLocal<string>('subscriber_email');
+  if (!email) return;
+
+  const existingList = await getLocalSubscribers();
+  const existing = existingList.find((s) => s.email.toLowerCase() === email.toLowerCase());
+  const now = new Date().toISOString();
+
+  const updated: SubscriberRecord = {
+    id: existing?.id || `usr-${Date.now()}`,
+    email,
+    name: existing?.name || '',
+    village: existing?.village || '',
+    district: existing?.district || '',
+    installed_pwa: existing?.installed_pwa ?? false,
+    notification_enabled: params.notification_enabled,
+    preferred_time: params.preferred_time,
+    push_subscription_json:
+      params.push_subscription_json || existing?.push_subscription_json || '',
+    device_info:
+      existing?.device_info ||
+      (typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 120) : 'web'),
+    created_at: existing?.created_at || now,
+    updated_at: now,
+  };
+
+  await putLocalSubscriber(updated);
+
+  if (!isGoogleSheetConfigured()) return;
+  if (!navigator.onLine) {
+    await addOutboxItemLocal({
+      id: `${updated.id}-${Date.now()}`,
+      kind: 'subscriber',
+      payload: { ...updated },
+      created_at: now,
+    });
+    return;
+  }
+
+  try {
+    await callGoogleSheetPost('registerSubscriber', { payload: updated });
+  } catch {
+    await addOutboxItemLocal({
+      id: `${updated.id}-${Date.now()}`,
+      kind: 'subscriber',
+      payload: { ...updated },
+      created_at: now,
+    });
   }
 }
 

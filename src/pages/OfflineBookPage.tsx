@@ -203,8 +203,8 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
                 <Smartphone className="w-4 h-4" />
                 <span>
                   {canInstallPwa
-                    ? 'செயலியாக நிறுவுக (PWA) & 7 மணி நினைவூட்டல்'
-                    : '7 மணி நினைவூட்டல் & மின்னஞ்சல் பதிவு'}
+                    ? 'செயலியாக நிறுவுக (PWA)'
+                    : 'செயலி நிறுவல் & மின்னஞ்சல் பதிவு'}
                 </span>
               </button>
 

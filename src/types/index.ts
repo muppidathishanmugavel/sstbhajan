@@ -8,6 +8,7 @@ export type AppRoute =
   | 'contribute'
   | 'suggest'
   | 'offline'
+  | 'settings'
   | 'about'
   | 'reader'
   | 'admin';

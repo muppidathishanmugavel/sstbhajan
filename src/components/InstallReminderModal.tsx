@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { Bell, CheckCircle2, Download, Loader2, Mail, Share, Smartphone, X } from 'lucide-react';
+import { Bell, CheckCircle2, Clock, Download, Loader2, Mail, Share, Smartphone, X } from 'lucide-react';
 import { registerAppSubscriber } from '../lib/bhajanApi';
 import {
-  enableDaily7PmReminder,
+  DEFAULT_REMINDER_TIME,
+  enableDailyReminder,
+  formatTamilTime12h,
   isIosDevice,
   isRunningAsInstalledPwa,
+  normalizeReminderTime,
   showDevotionalNotification,
 } from '../lib/notifications';
 import { BrandLogo, TempleDivider } from './BrandLogo';
@@ -31,6 +34,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
   const [village, setVillage] = useState('');
   const [district, setDistrict] = useState('');
   const [enableReminder, setEnableReminder] = useState(true);
+  const [reminderTime, setReminderTime] = useState(DEFAULT_REMINDER_TIME);
   const [busy, setBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -57,13 +61,14 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
       return;
     }
 
+    const chosenTime = normalizeReminderTime(reminderTime);
     setBusy(true);
     try {
       let pushSubJson = '';
       let notifGranted = false;
 
       if (enableReminder) {
-        const notifRes = await enableDaily7PmReminder();
+        const notifRes = await enableDailyReminder(chosenTime);
         notifGranted = notifRes.permission === 'granted';
         pushSubJson = notifRes.pushSubscriptionJson;
       }
@@ -82,6 +87,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
         district,
         installed_pwa: installedNow,
         notification_enabled: notifGranted,
+        preferred_time: chosenTime,
         push_subscription_json: pushSubJson,
       });
 
@@ -89,8 +95,10 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
 
       setStatusMsg(
         notifGranted
-          ? 'நன்றி! உங்கள் மின்னஞ்சல் பதிவு செய்யப்பட்டது மற்றும் தினமும் மாலை 7 மணி பஜனை நினைவூட்டல் இயக்கப்பட்டது.'
-          : 'நன்றி! உங்கள் மின்னஞ்சல் முகவரி பதிவு செய்யப்பட்டது. உங்கள் உலாவி அமைப்பில் அறிவிப்பை (Notifications) அனுமதித்தால் மாலை 7 மணி நினைவூட்டல் திரையில் தோன்றும்.'
+          ? `நன்றி! உங்கள் மின்னஞ்சல் பதிவு செய்யப்பட்டது மற்றும் தினமும் ${formatTamilTime12h(
+              chosenTime
+            )} மணிக்கு பஜனை நினைவூட்டல் இயக்கப்பட்டது.`
+          : 'நன்றி! உங்கள் மின்னஞ்சல் முகவரி பதிவு செய்யப்பட்டது. உங்கள் உலாவி அமைப்பில் அறிவிப்பை (Notifications) அனுமதித்தால் நீங்கள் தேர்ந்தெடுத்த நேரத்தில் நினைவூட்டல் திரையில் தோன்றும்.'
       );
     } catch (err) {
       setErrorMsg(
@@ -106,7 +114,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
       className="no-print fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
-      aria-label="Sri Bhakti செயலி நிறுவல் மற்றும் மாலை 7 மணி நினைவூட்டல்"
+      aria-label="Sri Bhakti செயலி நிறுவல் மற்றும் தினசரி நினைவூட்டல்"
     >
       <div className="bg-[#FDF9F0] border-2 border-[#C6922C] rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 shadow-2xl relative">
         <button
@@ -121,11 +129,11 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
         <div className="flex flex-col items-center text-center">
           <BrandLogo size="sm" />
           <h2 className="font-tamil-serif text-xl sm:text-2xl font-bold text-[#5B1A18] mt-3">
-            செயலியை நிறுவுக & மாலை 7 மணி நினைவூட்டல்
+            செயலியை நிறுவுக & தினசரி நினைவூட்டல்
           </h2>
           <p className="text-xs sm:text-sm text-[#6E4E3A] mt-1 leading-relaxed">
-            Sri Bhakti டிஜிட்டல் புத்தகத்தை உங்கள் அலைபேசியில் நிறுவி, தினமும்{' '}
-            <strong>மாலை 7:00 மணிக்கு</strong> பக்திப் பாடல்கள் படிக்க நினைவூட்டல் பெறுங்கள்.
+            Sri Bhakti டிஜிட்டல் புத்தகத்தை உங்கள் அலைபேசியில் நிறுவி, உங்களுக்கு வசதியான
+            நேரத்தில் தினமும் பக்திப் பாடல்கள் படிக்க நினைவூட்டல் பெறுங்கள்.
           </p>
         </div>
 
@@ -219,18 +227,39 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
             />
           </div>
 
-          <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F4EAD5]/70 border border-[#C6922C]/50 cursor-pointer text-xs sm:text-sm text-[#3A1E14]">
-            <input
-              type="checkbox"
-              checked={enableReminder}
-              onChange={(e) => setEnableReminder(e.target.checked)}
-              className="mt-1"
-            />
-            <span>
-              <strong>தினமும் மாலை 7:00 மணிக்கு</strong> பக்திப் பாடல்கள் படிக்கத் திரையில்
-              நினைவூட்டல் அறிவிப்பு (Notification) அனுப்ப அனுமதிக்கிறேன்.
-            </span>
-          </label>
+          <div className="p-3.5 rounded-2xl bg-[#F4EAD5]/70 border border-[#C6922C]/50 space-y-2.5">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-[#3A1E14]">
+              <input
+                type="checkbox"
+                checked={enableReminder}
+                onChange={(e) => setEnableReminder(e.target.checked)}
+                className="mt-1"
+              />
+              <span>
+                <strong>தினசரி பஜனை நினைவூட்டல்</strong> அறிவிப்பை (Notification) என்
+                அலைபேசியில் இயக்க அனுமதிக்கிறேன் (அமைப்புகள் பக்கத்தில் எப்போது வேண்டுமானாலும்
+                நேரத்தை மாற்றலாம்).
+              </span>
+            </label>
+
+            {enableReminder && (
+              <div className="flex flex-wrap items-center gap-2 pl-6">
+                <label className="text-xs font-bold text-[#5B1A18] inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#8C4A27]" />
+                  <span>நேரம்:</span>
+                </label>
+                <input
+                  type="time"
+                  value={reminderTime}
+                  onChange={(e) => setReminderTime(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-lg border border-[#C6922C]/70 bg-white text-xs font-bold text-[#3A1E14]"
+                />
+                <span className="text-xs font-semibold text-[#7A4B2A]">
+                  ({formatTamilTime12h(reminderTime)})
+                </span>
+              </div>
+            )}
+          </div>
 
           <button
             type="submit"
@@ -246,8 +275,8 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
             )}
             <span>
               {canInstallPwa && !alreadyInstalled
-                ? 'செயலியை நிறுவு & 7 மணி அறிவிப்பை இயக்கு'
-                : 'மின்னஞ்சலைப் பதிவு செய்து 7 மணி அறிவிப்பை இயக்கு'}
+                ? 'செயலியை நிறுவு & நினைவூட்டலை இயக்கு'
+                : 'மின்னஞ்சலைப் பதிவு செய்து நினைவூட்டலை இயக்கு'}
             </span>
           </button>
         </form>
@@ -256,9 +285,9 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
           <button
             type="button"
             onClick={async () => {
-              const res = await enableDaily7PmReminder();
+              const res = await enableDailyReminder(reminderTime);
               if (res.permission === 'granted') {
-                await showDevotionalNotification(true);
+                await showDevotionalNotification(true, reminderTime);
                 setStatusMsg('சோதனை அறிவிப்பு உங்கள் திரையில் அனுப்பப்பட்டது!');
               } else {
                 setErrorMsg('உலாவி அறிவிப்பு அனுமதி (Notification Permission) வழங்கப்படவில்லை.');

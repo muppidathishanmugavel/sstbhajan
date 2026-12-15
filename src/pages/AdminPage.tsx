@@ -1902,7 +1902,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-tamil-serif text-base font-bold text-[#5B1A18]">
-              நிறுவியவர்கள் & 7 மணி நினைவூட்டல் சந்தாதாரர்கள் ({subscribers.length})
+              நிறுவியவர்கள் & தினசரி நினைவூட்டல் சந்தாதாரர்கள் ({subscribers.length})
             </h3>
             {subscribers.length > 0 && (
               <button
@@ -1919,7 +1919,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       'ஊர் / கிராமம்',
                       'மாவட்டம்',
                       'PWA நிறுவல்',
-                      '7 மணி அறிவிப்பு',
+                      'தினசரி அறிவிப்பு',
+                      'விருப்ப நேரம்',
                       'பதிவு தேதி',
                     ].join(','),
                     ...subscribers.map((sr) =>
@@ -1930,6 +1931,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         safeCsv(sr.district ?? ''),
                         sr.installed_pwa ? 'ஆம்' : 'இல்லை',
                         sr.notification_enabled ? 'ஆம்' : 'இல்லை',
+                        safeCsv(sr.preferred_time || '19:00'),
                         safeCsv(sr.created_at),
                       ].join(',')
                     ),
@@ -1975,7 +1977,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     )}
                     {sr.notification_enabled && (
                       <span className="px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#6B4611] font-semibold">
-                        7 PM அறிவிப்பு
+                        அறிவிப்பு ({sr.preferred_time || '19:00'})
                       </span>
                     )}
                     <span className="text-[#8C4A27]">{formatTamilDate(sr.created_at)}</span>
