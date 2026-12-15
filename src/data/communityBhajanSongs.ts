@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-16T00:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-16T00:30:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -2331,6 +2331,52 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 120,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-50',
+    title: 'ஸ்ரீ தர்ம சாஸ்தா பாஹிமாம் (ஸ்ரீ சபரீசா பாஹிமாம்)',
+    normalized_title: 'ஸ்ரீ தர்ம சாஸ்தா பாஹிமாம் ஸ்ரீ சபரீசா பாஹிமாம்',
+    category_id: 'cat-ayyappan',
+    lyrics: `ஸ்ரீ தர்ம சாஸ்தா பாஹிமாம்
+ஸ்ரீ சபரீசா பாஹிமாம்
+தேவா பாஹிமாம்
+மாமலை வாசா பாஹிமாம்
+
+ஸ்வாமியே ... ஐயப்போ,
+ஸ்வாமி சரணம் .. சரணம் ஐயப்பா ...
+
+மோகினி சுதனே மோகன ரூபா
+மோகமகற்றுக பாலனே
+மண்டல காலம் இதோ வன்னல்லோ
+மணி மாலையும் கழுத்தில் விழுன்னல்லோ
+மனசாகிலும் அழிஞ்சு போயல்லோ
+எங்களை காத்திடுவாய் ஐயப்பா .. ஐயப்பா ..
+
+ஸ்ரீ தர்ம சாஸ்தா பாஹிமாம்
+ஸ்ரீ சபரீசா பாஹிமாம்
+தேவா பாஹிமாம்
+மாமலை வாசா பாஹிமாம்
+
+வன்புலி முதுகில் கயறிய பகவான்
+வன்மலம் கழற்றுக எங்களை
+உங்கள் சுயரூபத்தை நாங்கள் காணவே
+மலையாகிலும் கடந்து வன்னல்லோ
+மணி பீடத்தில் வாழும் தெய்வமே
+எங்களை காத்திடுவாய் ஐயப்பா .. ஐயப்பா ..
+
+ஸ்ரீ தர்ம சாஸ்தா பாஹிமாம்
+ஸ்ரீ சபரீசா பாஹிமாம்
+தேவா பாஹிமாம்
+மாமலை வாசா பாஹிமாம்
+
+சுவாமியே ... சரணம் ஐயப்பா!`,
+    author: 'பாரம்பரிய ஐயப்பன் பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 121,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
