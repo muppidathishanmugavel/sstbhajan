@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:05:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:15:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -681,6 +681,45 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: false,
     book_page_order: 94,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-24',
+    title: 'அரகரோகரா ஸ்வாமி அரகரோகரா',
+    normalized_title: 'அரகரோகரா ஸ்வாமி அரகரோகரா',
+    category_id: 'cat-murugan',
+    lyrics: `அரகரோகரா ஸ்வாமி அரகரோகரா.
+அரகரோகரா ஸ்வாமி அரகரோகரா.
+
+கதிர்காம வேலனுக்கு அரகரோகரா
+கந்தப்ப சுவாமிக்கு அரகரோகரா
+
+திருப்பரங்கிரித் தீரனுக்கு அரகரோகரா
+திருப்பழனி செல்வனுக்கு அரகரோகரா
+திருவேரகப் பாலனுக்கு அரகரோகரா
+
+குன்றிலாடும் குமரனுக்கு அரகரோகரா
+குஞ்சரிதன் கணவனுக்கு அரகரோகரா
+குறவள்ளி காந்தனுக்கு அரகரோகரா
+குணங்கடந்த வேலனுக்கு அரகரோகரா
+
+சோலைமலைக் கிழவனுக்கு அரகரோகரா
+சொகுசுக்கார முருகனுக்கு அரகரோகரா
+சிவசக்தி வடிவனுக்கு அரகரோகரா
+சிங்கார வேலனுக்கு அரகரோகரா
+
+அகங்கார நாசருக்கு அரகரோகரா
+அன்பர்களின் நேயனுக்கு அரகரோகரா
+எட்டுக்குடி எந்தைக்கு அரகரோகரா
+எங்கும் நிறை இறைவனுக்கு அரகரோகரா
+
+அரகரோகரா ஸ்வாமி அரகரோகரா`,
+    author: 'பாரம்பரிய முருகன் நாமாவளி',
+    notes: '',
+    is_featured: true,
+    book_page_order: 95,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
