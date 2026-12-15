@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
+      includeAssets: ['trust-logo.png', 'logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
       manifest: {
         name: 'SST BHAJAN – தமிழ் பக்திப் பாடல்கள்',
         short_name: 'SST BHAJAN',

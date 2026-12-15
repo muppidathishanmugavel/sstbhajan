@@ -10,12 +10,12 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-6 pb-24 md:pb-12">
       <div className="book-paper-surface rounded-3xl p-6 sm:p-9 border border-[#C6922C]/60 space-y-6">
         <div className="flex flex-col items-center text-center">
-          <BrandLogo size="md" />
+          <BrandLogo size="lg" />
           <h1 className="font-tamil-serif text-2xl sm:text-3xl font-bold text-[#5B1A18] mt-4">
             எங்களைப் பற்றி
           </h1>
           <p className="text-sm sm:text-base font-semibold text-[#8C4A27] mt-1">
-            சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+            சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை (Reg No: 19/2026)
           </p>
         </div>
 

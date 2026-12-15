@@ -4,38 +4,28 @@ export const BrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; lightText?: boolea
   size = 'md',
   lightText = false,
 }) => {
-  const iconDim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-20 w-20' : 'h-12 w-12';
+  const iconDim =
+    size === 'sm'
+      ? 'h-10 w-10 p-0.5'
+      : size === 'lg'
+        ? 'h-28 w-28 sm:h-32 sm:w-32 p-1.5'
+        : 'h-16 w-16 p-1';
   const titleSize =
     size === 'sm' ? 'text-base' : size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-xl';
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
-      <svg
-        viewBox="0 0 120 120"
-        className={`${iconDim} shrink-0 drop-shadow-sm`}
-        aria-hidden="true"
-      >
-        <rect x="4" y="4" width="112" height="112" rx="18" fill="#5B1A18" stroke="#D9AF5B" strokeWidth="3" />
-        <rect x="11" y="11" width="98" height="98" rx="13" fill="none" stroke="#C6922C" strokeWidth="1" strokeDasharray="3 3" />
-        {/* Temple Gopuram Arch */}
-        <path d="M60 18 L69 29 H51 Z" fill="#E9C87B" />
-        <path d="M40 33 Q60 22 80 33" stroke="#D9AF5B" strokeWidth="2" fill="none" strokeLinecap="round" />
-        {/* Deepam Flame */}
-        <path d="M60 35 C64 41 65 47 60 51 C55 47 56 41 60 35 Z" fill="#F8D878" />
-        <path d="M49 53 H71 L67 59 H53 Z" fill="#D9AF5B" />
-        {/* Open Devotional Book */}
-        <path
-          d="M24 67 C38 62 49 64 60 72 C71 64 82 62 96 67 V97 C82 92 71 94 60 101 C49 94 38 92 24 97 Z"
-          fill="#FBF6EC"
-          stroke="#D9AF5B"
-          strokeWidth="2.2"
-        />
-        <line x1="60" y1="72" x2="60" y2="101" stroke="#8C4A27" strokeWidth="1.8" />
-        <path d="M32 76 Q44 73 53 78" stroke="#C6922C" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-        <path d="M32 84 Q44 81 53 86" stroke="#C6922C" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-        <path d="M88 76 Q76 73 67 78" stroke="#C6922C" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-        <path d="M88 84 Q76 81 67 86" stroke="#C6922C" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-      </svg>
+    <div
+      className={`select-none ${
+        size === 'lg'
+          ? 'flex flex-col items-center text-center gap-3'
+          : 'inline-flex items-center gap-3'
+      }`}
+    >
+      <img
+        src="/trust-logo.png"
+        alt="சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை சின்னம்"
+        className={`${iconDim} shrink-0 rounded-full bg-[#FBF6EC] object-contain border-2 border-[#D9AF5B] shadow-md`}
+      />
 
       <div className="leading-tight whitespace-nowrap">
         <div
