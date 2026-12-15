@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['sri-bhakti-logo.png', 'trust-logo.png', 'logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
+      includeAssets: ['sri-bhakti-logo.png', 'logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
       manifest: {
         name: 'Sri Bhakti – தமிழ் பக்திப் பாடல்கள்',
         short_name: 'Sri Bhakti',

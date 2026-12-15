@@ -89,11 +89,9 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
         {/* Arakkattalai & Digital Partner Credits */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F4EAD5]/70 border border-[#C6922C]/60 flex items-start gap-3.5">
-            <img
-              src="/trust-logo.png"
-              alt="சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை சின்னம்"
-              className="w-12 h-12 rounded-full bg-[#FBF6EC] object-contain border border-[#C6922C] shrink-0"
-            />
+            <div className="w-12 h-12 rounded-full bg-[#5B1A18] text-[#F8D878] border border-[#C6922C] flex items-center justify-center shrink-0">
+              <Landmark className="w-6 h-6" />
+            </div>
             <div className="min-w-0">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8C4A27] mb-0.5">
                 <Landmark className="w-3.5 h-3.5" />
