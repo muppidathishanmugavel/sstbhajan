@@ -766,8 +766,19 @@ export async function registerAppSubscriber(params: {
     return { queuedOffline: !navigator.onLine };
   }
 
-  await callGoogleSheetPost('registerSubscriber', { payload: record });
-  return { queuedOffline: false };
+  try {
+    await callGoogleSheetPost('registerSubscriber', { payload: record });
+    return { queuedOffline: false };
+  } catch {
+    // Queue locally so temporary network/deployment hiccups don't block PWA install & 7 PM reminder
+    await addOutboxItemLocal({
+      id,
+      kind: 'subscriber',
+      payload: { ...record },
+      created_at: now,
+    });
+    return { queuedOffline: true };
+  }
 }
 
 export async function adminLoadAllQueues(): Promise<{
