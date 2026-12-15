@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T14:55:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:00:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -625,6 +625,30 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 92,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-22',
+    title: 'சுப்ரமண்யம் சண்முக நாதா சுப்ரமண்யம்',
+    normalized_title: 'சுப்ரமண்யம் சண்முக நாதா சுப்ரமண்யம்',
+    category_id: 'cat-murugan',
+    lyrics: `வெற்றிவேல் முருகனுக்கு ஆரோஹரா
+
+சுப்ரமண்யம் சுப்ரமண்யம்
+சண்முக நாதா சுப்ரமண்யம்
+சுப்ரமண்யம் சுப்ரமண்யம்
+சரவண பவனே சுப்ரமண்யம்
+
+சிவ சிவ சிவ சிவ சுப்ரமண்யம்
+ஹர ஹர ஹர ஹர சுப்ரமண்யம்
+ஹர ஹர ஹர ஹர சுப்ரமண்யம்
+சிவ சிவ சிவ சிவ சுப்ரமண்யம்`,
+    author: 'பாரம்பரிய முருகன் பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 93,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
