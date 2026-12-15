@@ -657,7 +657,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const exportJsonBackup = () => {
     const payload = {
       exported_at: new Date().toISOString(),
-      organization: 'Sanganthiradu Thevar Samudhaya Arakkattalai - SST BHAJAN',
+      organization: 'Sri Bhakti – Sanganthiradu Thevar Samudhaya Arakkattalai',
       categories,
       songs,
     };
@@ -665,7 +665,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sst-bhajan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `sri-bhakti-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -691,7 +691,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sst-bhajan-songs-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `sri-bhakti-songs-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -719,7 +719,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 {needsSetup ? 'நிர்வாகி கடவுச்சொல் அமைப்பு' : 'நிர்வாகி உள்நுழைவு'}
               </h1>
               <p className="text-xs text-[#6E4E3A]">
-                SST BHAJAN – ஆஃப்லைன் & Google Sheets நிர்வாகப் பகுதி
+                Sri Bhakti – ஆஃப்லைன் & Google Sheets நிர்வாகப் பகுதி
               </p>
             </div>
           </div>
@@ -1940,7 +1940,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement('a');
                   a.href = url;
-                  a.download = `sst-bhajan-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+                  a.download = `sri-bhakti-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
                   a.click();
                   URL.revokeObjectURL(url);
                 }}

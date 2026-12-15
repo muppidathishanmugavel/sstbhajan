@@ -388,7 +388,7 @@ export const SuggestPage: React.FC<SuggestPageProps> = ({
                   required
                   value={senderArea}
                   onChange={(e) => setSenderArea(e.target.value)}
-                  placeholder="எ.கா. சங்கன்திரடு / மதுரை"
+                  placeholder="எ.கா. சென்னை / மதுரை"
                   className="w-full px-3 py-2.5 rounded-xl border border-[#C6922C]/70 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#C6922C]"
                 />
               </div>

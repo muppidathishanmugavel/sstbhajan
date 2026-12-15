@@ -69,7 +69,7 @@ function getTodayDevotionalMessage(isTest = false): { title: string; body: strin
   const base = DAILY_DEVOTIONAL_TOPICS[day] ?? DAILY_DEVOTIONAL_TOPICS[0];
   if (!isTest) return base;
   return {
-    title: 'சங்கன்திரடு Sst Bhajan – மாலை 7 மணி நினைவூட்டல்',
+    title: 'Sri Bhakti – மாலை 7 மணி நினைவூட்டல்',
     body: base.body,
   };
 }

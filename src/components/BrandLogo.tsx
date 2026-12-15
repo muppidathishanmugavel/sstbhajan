@@ -22,9 +22,9 @@ export const BrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; lightText?: boolea
       }`}
     >
       <img
-        src="/trust-logo.png"
-        alt="சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை சின்னம்"
-        className={`${iconDim} shrink-0 rounded-full bg-[#FBF6EC] object-contain border-2 border-[#D9AF5B] shadow-md`}
+        src="/sri-bhakti-logo.png"
+        alt="Sri Bhakti – கோவில் கலசம், ஓலைச்சுவடி மற்றும் தாமரை சின்னம்"
+        className={`${iconDim} shrink-0 rounded-full bg-[#FBF6EC] object-cover border-2 border-[#D9AF5B] shadow-md`}
       />
 
       <div className="leading-tight whitespace-nowrap">
@@ -33,7 +33,7 @@ export const BrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; lightText?: boolea
             lightText ? 'text-[#F6E2B3]' : 'text-[#5B1A18]'
           }`}
         >
-          SST BHAJAN
+          Sri Bhakti
         </div>
         <div
           className={`text-xs sm:text-sm font-medium ${

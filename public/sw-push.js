@@ -1,6 +1,6 @@
 /* eslint-disable no-restricted-globals */
 
-const DEFAULT_TITLE = 'சங்கன்திரடு மாலை 7 மணி பஜனை மந்திரம்';
+const DEFAULT_TITLE = 'Sri Bhakti – மாலை 7 மணி பஜனை மந்திரம்';
 const DEFAULT_BODY =
   'த்வமேவ மாதா ச பிதா த்வமேவ | த்வமேவ ஸர்வம் மம தேவ தேவ — சுவாமியே சரணம் ஐயப்பா.';
 

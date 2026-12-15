@@ -167,7 +167,7 @@ export const BookNavigation: React.FC<BookNavigationProps> = ({
             <div className="p-4 bg-[#5B1A18] text-[#F8E7BD] flex items-center justify-between border-b-2 border-[#D9AF5B]">
               <div>
                 <h2 className="font-tamil-serif text-lg font-bold">பொருளடக்கம்</h2>
-                <p className="text-xs text-[#E7CFA0]">SST BHAJAN – டிஜிட்டல் புத்தகம்</p>
+                <p className="text-xs text-[#E7CFA0]">Sri Bhakti – டிஜிட்டல் புத்தகம்</p>
               </div>
               <button
                 type="button"
@@ -218,7 +218,7 @@ export const BookNavigation: React.FC<BookNavigationProps> = ({
             </div>
 
             <div className="p-4 border-t border-[#C6922C]/40 bg-[#F4EAD5]/60 text-xs text-[#6E4E3A] text-center">
-              சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+              Sri Bhakti • பாரம்பரிய தமிழ் பக்திப் பாடல்கள்
             </div>
           </aside>
         </div>

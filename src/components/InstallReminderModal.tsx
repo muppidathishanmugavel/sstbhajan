@@ -106,7 +106,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
       className="no-print fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
-      aria-label="SST BHAJAN செயலி நிறுவல் மற்றும் மாலை 7 மணி நினைவூட்டல்"
+      aria-label="Sri Bhakti செயலி நிறுவல் மற்றும் மாலை 7 மணி நினைவூட்டல்"
     >
       <div className="bg-[#FDF9F0] border-2 border-[#C6922C] rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 shadow-2xl relative">
         <button
@@ -124,7 +124,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
             செயலியை நிறுவுக & மாலை 7 மணி நினைவூட்டல்
           </h2>
           <p className="text-xs sm:text-sm text-[#6E4E3A] mt-1 leading-relaxed">
-            SST BHAJAN டிஜிட்டல் புத்தகத்தை உங்கள் அலைபேசியில் நிறுவி, தினமும்{' '}
+            Sri Bhakti டிஜிட்டல் புத்தகத்தை உங்கள் அலைபேசியில் நிறுவி, தினமும்{' '}
             <strong>மாலை 7:00 மணிக்கு</strong> பக்திப் பாடல்கள் படிக்க நினைவூட்டல் பெறுங்கள்.
           </p>
         </div>
@@ -199,7 +199,7 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
                 required
                 value={village}
                 onChange={(e) => setVillage(e.target.value)}
-                placeholder="எ.கா. சங்கன்திரடு"
+                placeholder="எ.கா. மதுரை"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6922C]/70 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#C6922C]"
               />
             </div>

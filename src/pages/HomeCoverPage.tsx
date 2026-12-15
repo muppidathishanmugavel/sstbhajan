@@ -54,12 +54,12 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
 
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#3A0E0D]/80 border border-[#D9AF5B]/60 text-xs sm:text-sm text-[#F5DFAA] mb-6">
-            <span>சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை வழங்கும்</span>
+            <span>அனைத்து பக்தர்களுக்கான பாரம்பரிய பஜனைத் தொகுப்பு</span>
           </div>
 
           <BrandLogo size="lg" lightText />
 
-          <h1 className="sr-only">SST BHAJAN – தமிழ் பக்திப் பாடல்கள்</h1>
+          <h1 className="sr-only">Sri Bhakti – தமிழ் பக்திப் பாடல்கள்</h1>
 
           <p className="mt-4 text-sm sm:text-base text-[#EEDBB0] max-w-xl leading-relaxed">
             கடவுள் வாரியாகத் தொகுக்கப்பட்ட பாரம்பரிய தமிழ் பஜனைப் பாடல்கள் — கணினி மற்றும்

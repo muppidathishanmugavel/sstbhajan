@@ -295,7 +295,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
   }, []);
 
   const handleCopyLyrics = async () => {
-    const fullText = `${song.title}\n(${category?.name_ta ?? 'SST BHAJAN'})\n\n${song.lyrics}\n\n— SST BHAJAN (சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை)`;
+    const fullText = `${song.title}\n(${category?.name_ta ?? 'Sri Bhakti'})\n\n${song.lyrics}\n\n— Sri Bhakti – தமிழ் பக்திப் பாடல்கள்`;
     try {
       await navigator.clipboard.writeText(fullText);
       setCopied(true);
@@ -306,7 +306,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
   };
 
   const handleWhatsAppShare = () => {
-    const shareText = `*${song.title}*\n_${category?.name_ta ?? 'தமிழ் பக்திப் பாடல்'}_\n\n${song.lyrics}\n\n📖 SST BHAJAN – தமிழ் பக்திப் பாடல்கள்`;
+    const shareText = `*${song.title}*\n_${category?.name_ta ?? 'தமிழ் பக்திப் பாடல்'}_\n\n${song.lyrics}\n\n📖 Sri Bhakti – தமிழ் பக்திப் பாடல்கள்`;
     const url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -557,7 +557,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
               >
                 <div className="h-full w-full p-5 sm:p-8 flex flex-col justify-between text-center overflow-hidden">
                   <div className="text-xs tracking-widest uppercase text-[#8C4A27] font-semibold shrink-0">
-                    SST BHAJAN • தமிழ் பக்திப் பாடல்கள்
+                    Sri Bhakti • தமிழ் பக்திப் பாடல்கள்
                   </div>
 
                   <div className="my-auto py-4 px-3 book-gold-frame rounded-xl bg-[#FDF9F0]/90 overflow-y-auto min-h-0">
@@ -598,14 +598,14 @@ export const BookReader: React.FC<BookReaderProps> = ({
                 className="bhajan-flip-page book-page-sheet h-full w-full overflow-hidden"
               >
                 <div className="h-full w-full p-8 flex flex-col justify-between text-center overflow-hidden">
-                  <div className="text-xs text-[#8C4A27] font-semibold shrink-0">SST BHAJAN</div>
+                  <div className="text-xs text-[#8C4A27] font-semibold shrink-0">Sri Bhakti</div>
                   <div className="my-auto space-y-4">
                     <TempleDivider />
                     <p className="font-tamil-serif text-xl font-bold text-[#5B1A18]">
                       சுபம் – திருச்சிற்றம்பலம்
                     </p>
                     <p className="text-sm text-[#6E4E3A]">
-                      சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+                      Sri Bhakti – தமிழ் பக்திப் பாடல்கள்
                     </p>
                     <TempleDivider />
                   </div>
@@ -636,7 +636,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
                 </div>
 
                 <div className="pt-2 mt-2 border-t border-[#C6922C]/35 flex items-center justify-between text-xs font-semibold text-[#8C4A27] shrink-0">
-                  <span>SST BHAJAN</span>
+                  <span>Sri Bhakti</span>
                   <span>
                     பக்கம் {index + 1} / {totalPages}
                   </span>
@@ -707,14 +707,14 @@ export const BookReader: React.FC<BookReaderProps> = ({
       {/* Print-only formatted full song */}
       <div className="hidden print-only-song font-tamil-serif">
         <div className="text-center mb-6">
-          <div className="text-sm font-bold tracking-wider">SST BHAJAN – தமிழ் பக்திப் பாடல்கள்</div>
+          <div className="text-sm font-bold tracking-wider">Sri Bhakti – தமிழ் பக்திப் பாடல்கள்</div>
           <div className="text-xs mt-1">{category?.name_ta}</div>
           <h1 className="text-2xl font-bold mt-3">{song.title}</h1>
           {song.author && <div className="text-sm mt-1">ஆசிரியர்: {song.author}</div>}
         </div>
         <div className="whitespace-pre-line text-lg leading-[2]">{song.lyrics}</div>
         <div className="mt-8 pt-4 border-t text-center text-xs">
-          சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+          Sri Bhakti • தமிழ் பக்திப் பாடல்கள் டிஜிட்டல் புத்தகம்
         </div>
       </div>
     </div>

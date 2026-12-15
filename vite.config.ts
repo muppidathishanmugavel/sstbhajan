@@ -9,12 +9,12 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['trust-logo.png', 'logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
+      includeAssets: ['sri-bhakti-logo.png', 'trust-logo.png', 'logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
       manifest: {
-        name: 'SST BHAJAN – தமிழ் பக்திப் பாடல்கள்',
-        short_name: 'SST BHAJAN',
+        name: 'Sri Bhakti – தமிழ் பக்திப் பாடல்கள்',
+        short_name: 'Sri Bhakti',
         description:
-          'சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை வழங்கும் பாரம்பரிய தமிழ் பக்திப் பாடல்கள் டிஜிட்டல் புத்தகம்',
+          'அனைத்து இறை பக்தர்களுக்கான பாரம்பரிய தமிழ் பக்திப் பாடல்கள் மற்றும் பஜனைப் பாடல்கள் டிஜிட்டல் புத்தகம்',
         theme_color: '#5B1A18',
         background_color: '#FBF6EC',
         display: 'standalone',

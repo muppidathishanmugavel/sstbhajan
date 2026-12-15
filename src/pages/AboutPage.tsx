@@ -1,5 +1,14 @@
 import React from 'react';
-import { BookOpen, Heart, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
+import {
+  BookOpen,
+  ExternalLink,
+  Globe,
+  Heart,
+  Landmark,
+  ShieldCheck,
+  Smartphone,
+  WifiOff,
+} from 'lucide-react';
 import type { AppRoute } from '../types';
 import { BrandLogo, TempleDivider } from '../components/BrandLogo';
 
@@ -15,7 +24,7 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
             எங்களைப் பற்றி
           </h1>
           <p className="text-sm sm:text-base font-semibold text-[#8C4A27] mt-1">
-            சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை (Reg No: 19/2026)
+            அனைத்து பக்தர்களுக்கான பாரம்பரிய தமிழ் பக்திப் பாடல்கள் டிஜிட்டல் நூல்
           </p>
         </div>
 
@@ -23,14 +32,14 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
 
         <div className="space-y-4 text-sm sm:text-base text-[#3A1E14] leading-relaxed">
           <p>
-            <strong>SST BHAJAN</strong> என்பது பாரம்பரிய தமிழ் பக்திப் பாடல்கள் மற்றும் பஜனைப்
+            <strong>Sri Bhakti</strong> என்பது பாரம்பரிய தமிழ் பக்திப் பாடல்கள் மற்றும் பஜனைப்
             பாடல்களைப் பெரியவர்கள் முதல் இளைய தலைமுறையினர் வரை அனைவரும் எளிமையாகவும் பக்தியுடனும்
-            படிப்பதற்காக உருவாக்கப்பட்ட டிஜிட்டல் பக்திப் புத்தகமாகும்.
+            படிப்பதற்காக உருவாக்கப்பட்ட பொதுவான டிஜிட்டல் பக்திப் புத்தகமாகும்.
           </p>
           <p>
-            சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளையின் சார்பில் தொகுக்கப்படும் தெய்வ வாரியான பஜனைப்
-            பாடல்கள் அனைத்தும் அச்சிடப்பட்ட புத்தகத்தைப் போலத் தெளிவான தமிழ் எழுத்துருக்களுடன்
-            இதில் வழங்கப்படுகின்றன.
+            விநாயகர், அம்மன், ஐயப்பன், சிவன், முருகன், பெருமாள் உள்ளிட்ட அனைத்து தெய்வ வாரியான
+            பஜனைப் பாடல்களும் அச்சிடப்பட்ட புத்தகத்தைப் போலத் தெளிவான தமிழ் எழுத்துருக்களுடன்
+            இதில் இலவசமாக வழங்கப்படுகின்றன.
           </p>
         </div>
 
@@ -76,9 +85,67 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
           </div>
         </div>
 
+        {/* Arakkattalai & Digital Partner Credits */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F4EAD5]/70 border border-[#C6922C]/60 flex items-start gap-3.5">
+            <img
+              src="/trust-logo.png"
+              alt="சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை சின்னம்"
+              className="w-12 h-12 rounded-full bg-[#FBF6EC] object-contain border border-[#C6922C] shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8C4A27] mb-0.5">
+                <Landmark className="w-3.5 h-3.5" />
+                <span>பாடல் தொகுப்பு & வெளியீடு</span>
+              </div>
+              <h2 className="font-tamil-serif font-bold text-[#5B1A18] text-sm sm:text-base">
+                சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+              </h2>
+              <p className="text-xs font-semibold text-[#7A4B2A] mt-0.5">Reg No: 19/2026</p>
+              <p className="text-xs text-[#6E4E3A] mt-1 leading-relaxed">
+                பாரம்பரியக் கையெழுத்துப் பிரதிகள் மற்றும் பக்திப் பாடல்களைப் பாதுகாத்து அனைவருக்கும் இலவசமாகத் தொகுத்து வழங்கும் அறக்கட்டளை.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FDF9F0] border border-[#C6922C]/60 flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8C4A27] mb-0.5">
+                <Globe className="w-3.5 h-3.5" />
+                <span>Digital Partner</span>
+              </div>
+              <h2 className="font-tamil-serif font-bold text-[#5B1A18] text-base sm:text-lg">
+                Hap Tech
+              </h2>
+              <p className="text-xs text-[#6E4E3A] mt-1 leading-relaxed">
+                Sri Bhakti டிஜிட்டல் புத்தகத்தின் இணையதளம், PWA ஆஃப்லைன் கட்டமைப்பு மற்றும் தொழில்நுட்ப கூட்டாளர்.
+              </p>
+            </div>
+            <div className="mt-3">
+              <a
+                href="https://haptech-black.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#5B1A18] hover:bg-[#461311] text-[#F8E7BD] text-xs font-bold transition-colors"
+              >
+                <span>haptech-black.vercel.app</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="pt-4 border-t border-[#C6922C]/40 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-[#6E4E3A]">
-            © {new Date().getFullYear()} SST BHAJAN • சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+            © {new Date().getFullYear()} Sri Bhakti • பாரம்பரிய தமிழ் பக்திப் பாடல்கள் • Digital Partner:{' '}
+            <a
+              href="https://haptech-black.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B1A18] underline hover:text-[#8C4A27]"
+            >
+              Hap Tech
+            </a>
           </div>
           <button
             type="button"
