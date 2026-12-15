@@ -159,11 +159,11 @@ export async function ensureInitialLocalSeed(): Promise<void> {
     await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-    await tx.objectStore('meta').put({ key: 'songs_complete_v29', value: true });
+    await tx.objectStore('meta').put({ key: 'songs_complete_v30', value: true });
     await tx.done;
   } else {
-    const completeV29 = await db.get('meta', 'songs_complete_v29');
-    if (!completeV29) {
+    const completeV30 = await db.get('meta', 'songs_complete_v30');
+    if (!completeV30) {
       const tx = db.transaction(['songs', 'meta'], 'readwrite');
       const songStore = tx.objectStore('songs');
       for (const song of [
@@ -182,7 +182,7 @@ export async function ensureInitialLocalSeed(): Promise<void> {
       await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-      await tx.objectStore('meta').put({ key: 'songs_complete_v29', value: true });
+      await tx.objectStore('meta').put({ key: 'songs_complete_v30', value: true });
       await tx.done;
     }
   }
