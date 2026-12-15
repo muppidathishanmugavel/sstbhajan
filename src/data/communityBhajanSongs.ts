@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T16:35:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T16:40:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -1496,6 +1496,40 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 107,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-37',
+    title: 'தாயே கருமாரி எங்கள் தாயே கருமாரி',
+    normalized_title: 'தாயே கருமாரி எங்கள் தாயே கருமாரி',
+    category_id: 'cat-amman',
+    lyrics: `தாயே கருமாரி எங்கள் தாயே கருமாரி
+தேவி கருமாரி துணை நீயே மகமாயி
+(தாயே.)
+
+ஆயிரம் கண்கள் உடையவளே ஆலயத்தின் தலைமகளே
+ஆயிரம் கண்கள் உடையவளே ஆலயத்தின் தலைமகளே
+கடைக்கண்ணாலே பார்த்தருள்வாய் காலமெல்லாம் காத்தருள்வாய்
+கடைக்கண்ணாலே பார்த்தருள்வாய் காலமெல்லாம் காத்தருள்வாய்
+(தாயே.)
+
+அன்னை உந்தன் சன்னதியில் அனைவரும் ஒன்றாய் கூடிடுவோம்
+அன்னை உந்தன் சன்னதியில் அனைவரும் ஒன்றாய் கூடிடுவோம்
+அம்மா உந்தன் பொன்னடியில் அனுதினமும் சரணடைவோம்
+அம்மா உந்தன் பொன்னடியில் அனுதினமும் சரணடைவோம்
+(தாயே.)
+
+சிங்கமுக வாகனத்தில் சிங்கார மாரியம்மா
+சிங்கமுக வாகனத்தில் சிங்கார மாரியம்மா
+வந்து வரம் தந்திடுவாய் எங்கள் குலதெய்வம் அம்மா
+வந்து வரம் தந்திடுவாய் எங்கள் குலதெய்வம் அம்மா
+(தாயே.)`,
+    author: 'பாரம்பரிய அம்மன் பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 108,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
