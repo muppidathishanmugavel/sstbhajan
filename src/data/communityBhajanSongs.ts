@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-16T03:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-16T03:30:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -2757,6 +2757,26 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: 'குறிப்பு: இப்பாடல் இரு விதமாய் வழங்கப்படுகிறது — "சாமியில்லாதொரு சரணமில்லையப்பா" (அல்லது) "சாமியே சரணம் சரணம் பொன் ஐயப்பா" எனப் பாடலாம்.',
     is_featured: true,
     book_page_order: 126,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-56',
+    title: 'ப்ரஹ்மார்ப்பணம் (உணவு உண்ணும் முன் சொல்லும் மந்திரம்)',
+    normalized_title: 'ப்ரஹ்மார்ப்பணம் உணவு உண்ணும் முன் சொல்லும் மந்திரம்',
+    category_id: 'cat-general',
+    lyrics: `ப்ரஹ்மார்ப்பணம் ப்ரஹ்ம ஹவிர்
+ப்ரஹ்மாக்னௌ ப்ரஹ்மணா ஹுதம் |
+ப்ரஹ்மைவ தேன கந்தவ்யம்
+ப்ரஹ்ம கர்ம ஸமாதினா ||
+
+பொருள்:
+அர்ப்பணம் செய்தல் பிரம்மம். அர்ப்பணம் செய்யப்படும் ஹவிஸ் (நெய் போன்ற பொருட்கள்) பிரம்மம். பிரம்மமாகிய அக்னியில், பிரம்மத்தால் கொடுக்கப்படுகிறது. பிரம்மத்தினிடம் தன் மனதை முழுவதும் லயிக்க வைத்து, தன் காரியங்கள் அனைத்தும் செய்பவன், பிரம்மத்தை அடைகிறான்.`,
+    author: 'ஸ்ரீமத் பகவத் கீதை (4.24)',
+    notes: 'உணவு உண்ணும் முன் சொல்லும் மந்திரம் (நைவேத்திய / போஜன மந்திரம்)',
+    is_featured: true,
+    book_page_order: 127,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
