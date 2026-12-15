@@ -279,7 +279,7 @@ export function App() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FBF6EC] text-[#5B1A18] p-6 text-center">
         <Loader2 className="w-10 h-10 animate-spin text-[#C6922C] mb-4" />
-        <div className="font-tamil-serif text-xl font-bold">SST BHAJAN</div>
+        <div className="font-tamil-serif text-xl font-bold">Sri Bhakti</div>
         <p className="text-sm text-[#6E4E3A] mt-1">தமிழ் பக்திப் புத்தகம் திறக்கப்படுகிறது...</p>
       </div>
     );
@@ -455,7 +455,15 @@ export function App() {
       <footer className="no-print hidden md:block border-t border-[#C6922C]/40 bg-[#F4EAD5]/70 py-4 px-6 text-center text-xs text-[#6E4E3A]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <span>
-            SST BHAJAN – தமிழ் பக்திப் பாடல்கள் • சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை
+            Sri Bhakti – தமிழ் பக்திப் பாடல்கள் • Digital Partner:{' '}
+            <a
+              href="https://haptech-black.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#5B1A18] font-semibold hover:underline"
+            >
+              Hap Tech
+            </a>
           </span>
           <button
             type="button"
