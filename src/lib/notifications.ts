@@ -33,15 +33,52 @@ export function getNotificationPermissionState(): NotificationPermission | 'unsu
   return Notification.permission;
 }
 
+const DAILY_DEVOTIONAL_TOPICS: Array<{ title: string; body: string }> = [
+  {
+    title: 'ஞாயிறு மாலை பஜனை – விநாயகர் துதி',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் இன்றைய விநாயகர் பக்திப் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'திங்கள் மாலை பஜனை – சிவன் பாடல்கள்',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் இன்றைய சிவ நாமாவளி மற்றும் பஜனைப் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'செவ்வாய் மாலை பஜனை – முருகன் பாடல்கள்',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் கந்தன் மற்றும் முருகன் பக்திப் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'புதன் மாலை பஜனை – பெருமாள் துதி',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் இன்றைய பெருமாள் மற்றும் நாமாவளிப் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'வியாழன் மாலை பஜனை – ஐயப்பன் பாடல்கள்',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் சபரிமலை ஐயப்பன் பக்திப் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'வெள்ளி மாலை பஜனை – அம்மன் பாடல்கள்',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் முப்பிடாதி அம்மன் மற்றும் அம்பாள் பாடல்களைப் படிக்கலாம்.',
+  },
+  {
+    title: 'சனி மாலை பஜனை – ஆஞ்சநேயர் & ஐயப்பன்',
+    body: 'சங்கன்திரடு Sst Bhajan புத்தகத்தில் சனிக்கிழமை மாலை பக்திப் பாடல்களைப் படிக்கலாம்.',
+  },
+];
+
+function getTodayDevotionalMessage(isTest = false): { title: string; body: string } {
+  const day = new Date().getDay();
+  const base = DAILY_DEVOTIONAL_TOPICS[day] ?? DAILY_DEVOTIONAL_TOPICS[0];
+  if (!isTest) return base;
+  return {
+    title: 'சங்கன்திரடு Sst Bhajan – மாலை 7 மணி நினைவூட்டல்',
+    body: base.body,
+  };
+}
+
 export async function showDevotionalNotification(isTest = false): Promise<boolean> {
   if (typeof window === 'undefined' || !('Notification' in window)) return false;
   if (Notification.permission !== 'granted') return false;
 
-  const title = isTest
-    ? 'SST BHAJAN – மாலை 7 மணி நினைவூட்டல் (சோதனை)'
-    : 'SST BHAJAN – மாலை 7 மணி பஜனை நேரம்';
-  const body =
-    'மாலை வழிபாட்டுப் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்.';
+  const { title, body } = getTodayDevotionalMessage(isTest);
 
   try {
     if ('serviceWorker' in navigator) {
@@ -89,6 +126,10 @@ export async function enableDaily7PmReminder(): Promise<{
   }
 
   await setMetaLocal('daily_7pm_reminder_enabled', true);
+  // Avoid firing an immediate unsolicited alert if the user opted in during evening hours
+  if (new Date().getHours() >= 19) {
+    await setMetaLocal('last_7pm_reminder_date', getTodayKey());
+  }
 
   let pushSubscriptionJson = '';
   if ('serviceWorker' in navigator) {

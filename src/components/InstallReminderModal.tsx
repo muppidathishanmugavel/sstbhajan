@@ -87,10 +87,6 @@ export const InstallReminderModal: React.FC<InstallReminderModalProps> = ({
 
       onRegistered(cleanEmail);
 
-      if (notifGranted) {
-        await showDevotionalNotification(true);
-      }
-
       setStatusMsg(
         notifGranted
           ? 'நன்றி! உங்கள் மின்னஞ்சல் பதிவு செய்யப்பட்டது மற்றும் தினமும் மாலை 7 மணி பஜனை நினைவூட்டல் இயக்கப்பட்டது.'

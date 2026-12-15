@@ -1,8 +1,8 @@
 /* eslint-disable no-restricted-globals */
 
-const DEFAULT_TITLE = 'SST BHAJAN – மாலை 7 மணி பஜனை நேரம்';
+const DEFAULT_TITLE = 'சங்கன்திரடு Sst Bhajan – மாலை 7 மணி பஜனை';
 const DEFAULT_BODY =
-  'மாலை வழிபாட்டுப் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்.';
+  'இன்றைய மாலை வழிபாட்டுத் தமிழ் பக்திப் பாடல்களைப் பஜனைப் புத்தகத்தில் படிக்கலாம்.';
 
 self.addEventListener('push', (event) => {
   let payload = {
@@ -33,7 +33,6 @@ self.addEventListener('push', (event) => {
       icon: '/pwa-192x192.png',
       badge: '/pwa-192x192.png',
       tag: 'sst-bhajan-daily-7pm',
-      renotify: true,
       data: { url: payload.url || '/' },
     })
   );
