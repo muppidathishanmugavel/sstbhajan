@@ -7,6 +7,7 @@ import {
   Landmark,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   WifiOff,
 } from 'lucide-react';
 import type { AppRoute } from '../types';
@@ -130,6 +131,37 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
               >
                 <span>haptech-black.vercel.app</span>
                 <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Custom App / Website Development Banner */}
+        <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-[#5B1A18] to-[#3A0E0D] text-[#F8E7BD] border-2 border-[#D9AF5B]/80 shadow-md">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9AF5B]/20 border border-[#D9AF5B]/60 text-[#F8D878] text-xs font-bold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>ஒரே முறை கட்டணம்: ₹1,999/- மட்டும்</span>
+              </div>
+              <h2 className="font-tamil-serif text-base sm:text-lg font-bold text-[#F8E7BD]">
+                உங்கள் யோசனை அல்லது சொந்தப் பாடல் தொகுப்பிற்கு இதே போன்ற செயலி / இணையதளம் வேண்டுமா?
+              </h2>
+              <p className="text-xs sm:text-sm text-[#EEDBB0] leading-relaxed">
+                உங்கள் கோவில், பஜனைக் குழு, சொந்தப் பாடல்கள் அல்லது புதிய எண்ணங்களுக்கென இதே போன்ற
+                ஆஃப்லைன் செயலி (App) மற்றும் இணையதளத்தை (Website) மலிவு விலையில் — <strong>ஒரே முறை
+                கட்டணம் ₹1,999/-</strong> (One-Time Payment) கட்டணத்தில் உருவாக்கித் தருகிறோம்.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <a
+                href="https://haptech-black.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-b from-[#E6C068] to-[#C6922C] text-[#3A0E0D] text-xs sm:text-sm font-bold shadow hover:brightness-105 transition-all whitespace-nowrap"
+              >
+                <span>Hap Tech-ஐத் தொடர்பு கொள்ள</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
