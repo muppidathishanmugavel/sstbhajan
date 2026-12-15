@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T16:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T16:05:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -1134,6 +1134,40 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 101,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-31',
+    title: 'என்னப்பன் அல்லவா என் தாயும் அல்லவா',
+    normalized_title: 'என்னப்பன் அல்லவா என் தாயும் அல்லவா',
+    category_id: 'cat-shivan',
+    lyrics: `என்னப்பன் அல்லவா என் தாயும் அல்லவா
+என்னப்பன் அல்லவா என் தாயும் அல்லவா
+பொன்னப்பனல்லவா பொன்னம்பலத்தவா
+பொன்னப்பனல்லவா பொன்னம்பலத்தவா
+
+சொப்பனமோ எந்தன் அப்பன் திருவருள்
+சொப்பனமோ எந்தன் அப்பன் திருவருள்
+கற்பிதமோ என்ன அற்புதம் இதுவே
+கற்பிதமோ என்ன அற்புதம் இதுவே
+
+ஆடிய பாதனே அம்பல வாணனே
+ஆடிய பாதனே அம்பல வாணனே
+நின் ஆழ்ந்த கருணையை ஏழை அறிவேனோ
+
+என்னப்பன் அல்லவா என் தாயும் அல்லவா
+என்னப்பன் அல்லவா என் தாயும் அல்லவா
+பொன்னப்பனல்லவா பொன்னம்பலத்தவா
+பொன்னப்பனல்லவா பொன்னம்பலத்தவா
+பொன்னப்பனல்லவா பொன்னம்பலத்தவா
+
+தென்னாடுடைய சிவனே போற்றி!.. எந்நாட்டவர்க்கும் இறைவா போற்றி!..`,
+    author: 'பாபநாசம் சிவன்',
+    notes: '',
+    is_featured: true,
+    book_page_order: 102,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
