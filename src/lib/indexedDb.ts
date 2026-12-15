@@ -15,6 +15,7 @@ import { DEFAULT_CATEGORIES, STARTER_SONGS } from '../data/defaultData';
 import { BHAJAN_SST_2_SONGS } from '../data/bhajanSst2Songs';
 import { BHAJAN_1_SONGS } from '../data/bhajan1Songs';
 import { BHAJAN_1_AYYAPPAN_SONGS } from '../data/bhajan1AyyappanSongs';
+import { BHAJAN_1_EXTRA_SONGS } from '../data/bhajan1ExtraSongs';
 
 interface SstBhajanDB extends DBSchema {
   categories: {
@@ -156,18 +157,26 @@ export async function ensureInitialLocalSeed(): Promise<void> {
     await tx.objectStore('meta').put({ key: 'bhajan_sst_2_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
+    await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
+    await tx.objectStore('meta').put({ key: 'songs_complete_v3', value: true });
     await tx.done;
   } else {
-    const cleanV2 = await db.get('meta', 'clean_titles_v2');
-    if (!cleanV2) {
+    const completeV3 = await db.get('meta', 'songs_complete_v3');
+    if (!completeV3) {
       const tx = db.transaction(['songs', 'meta'], 'readwrite');
-      for (const song of [...BHAJAN_SST_2_SONGS, ...BHAJAN_1_SONGS, ...BHAJAN_1_AYYAPPAN_SONGS]) {
+      for (const song of [
+        ...BHAJAN_SST_2_SONGS,
+        ...BHAJAN_1_SONGS,
+        ...BHAJAN_1_AYYAPPAN_SONGS,
+        ...BHAJAN_1_EXTRA_SONGS,
+      ]) {
         await tx.objectStore('songs').put(song);
       }
       await tx.objectStore('meta').put({ key: 'bhajan_sst_2_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
+      await tx.objectStore('meta').put({ key: 'songs_complete_v3', value: true });
       await tx.done;
     }
   }
