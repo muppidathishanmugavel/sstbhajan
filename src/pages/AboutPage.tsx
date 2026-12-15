@@ -78,10 +78,10 @@ export const AboutPage: React.FC<{ onNavigate: (route: AppRoute) => void }> = ({
           <div className="p-4 rounded-2xl bg-[#FDF9F0] border border-[#C6922C]/50">
             <div className="flex items-center gap-2 font-bold text-[#5B1A18] mb-1.5">
               <Smartphone className="w-5 h-5 text-[#3B5E2B]" />
-              <span>எளிய வாட்ஸ்அப் & அச்சு வசதி</span>
+              <span>எளிய புத்தகக்குறி & பகிர்வு வசதி</span>
             </div>
             <p className="text-xs sm:text-sm text-[#6E4E3A]">
-              பிடித்த பாடல்களைப் புத்தகக்குறியிட்டு வைக்கலாம், செயலியை நண்பர்களுடன் பகிரலாம் மற்றும் அச்சிடலாம்.
+              பிடித்த பாடல்களைப் புத்தகக்குறியிட்டு வைக்கலாம் மற்றும் நண்பர்களுடன் செயலியைப் பகிரலாம்.
             </p>
           </div>
         </div>

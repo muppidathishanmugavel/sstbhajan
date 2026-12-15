@@ -10,7 +10,6 @@ import {
   Heart,
   Maximize2,
   Minimize2,
-  Printer,
   Search,
   Share2,
   X,
@@ -318,10 +317,6 @@ export const BookReader: React.FC<BookReaderProps> = ({
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   // Search within song matching pages
   const matchingPageIndices = useMemo(() => {
     const norm = normalizeTamilText(inSongQuery);
@@ -461,16 +456,6 @@ export const BookReader: React.FC<BookReaderProps> = ({
             >
               <Share2 className="w-4 h-4" />
               <span className="hidden lg:inline text-xs font-medium">பகிர்</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="p-2 rounded-xl border border-[#C6922C]/50 bg-[#FBF6EC] hover:bg-[#EFE2C6] text-[#5B1A18]"
-              title="அச்சிட"
-              aria-label="பாடலை அச்சிட"
-            >
-              <Printer className="w-4 h-4" />
             </button>
 
             {onReportError && (
@@ -696,20 +681,6 @@ export const BookReader: React.FC<BookReaderProps> = ({
               </button>
             )}
           </div>
-        </div>
-      </div>
-
-      {/* Print-only formatted full song */}
-      <div className="hidden print-only-song font-tamil-serif">
-        <div className="text-center mb-6">
-          <div className="text-sm font-bold tracking-wider">Sri Bhakti – தமிழ் பக்திப் பாடல்கள்</div>
-          <div className="text-xs mt-1">{category?.name_ta}</div>
-          <h1 className="text-2xl font-bold mt-3">{song.title}</h1>
-          {song.author && <div className="text-sm mt-1">ஆசிரியர்: {song.author}</div>}
-        </div>
-        <div className="whitespace-pre-line text-lg leading-[2]">{song.lyrics}</div>
-        <div className="mt-8 pt-4 border-t text-center text-xs">
-          Sri Bhakti • தமிழ் பக்திப் பாடல்கள் டிஜிட்டல் புத்தகம்
         </div>
       </div>
     </div>
