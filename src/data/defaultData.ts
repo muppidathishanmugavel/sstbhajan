@@ -3,6 +3,7 @@ import { BHAJAN_SST_2_SONGS } from './bhajanSst2Songs';
 import { BHAJAN_1_SONGS } from './bhajan1Songs';
 import { BHAJAN_1_AYYAPPAN_SONGS } from './bhajan1AyyappanSongs';
 import { BHAJAN_1_EXTRA_SONGS } from './bhajan1ExtraSongs';
+import { COMMUNITY_BHAJAN_SONGS } from './communityBhajanSongs';
 
 export const DEFAULT_CATEGORIES: Category[] = [
   {
@@ -216,4 +217,5 @@ export const STARTER_SONGS: Song[] = [
   ...BHAJAN_1_SONGS,
   ...BHAJAN_1_AYYAPPAN_SONGS,
   ...BHAJAN_1_EXTRA_SONGS,
+  ...COMMUNITY_BHAJAN_SONGS,
 ];

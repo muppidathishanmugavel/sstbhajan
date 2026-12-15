@@ -16,6 +16,7 @@ import { BHAJAN_SST_2_SONGS } from '../data/bhajanSst2Songs';
 import { BHAJAN_1_SONGS } from '../data/bhajan1Songs';
 import { BHAJAN_1_AYYAPPAN_SONGS } from '../data/bhajan1AyyappanSongs';
 import { BHAJAN_1_EXTRA_SONGS } from '../data/bhajan1ExtraSongs';
+import { COMMUNITY_BHAJAN_SONGS } from '../data/communityBhajanSongs';
 
 interface SstBhajanDB extends DBSchema {
   categories: {
@@ -158,11 +159,11 @@ export async function ensureInitialLocalSeed(): Promise<void> {
     await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-    await tx.objectStore('meta').put({ key: 'songs_complete_v4', value: true });
+    await tx.objectStore('meta').put({ key: 'songs_complete_v5', value: true });
     await tx.done;
   } else {
-    const completeV4 = await db.get('meta', 'songs_complete_v4');
-    if (!completeV4) {
+    const completeV5 = await db.get('meta', 'songs_complete_v5');
+    if (!completeV5) {
       const tx = db.transaction(['songs', 'meta'], 'readwrite');
       const songStore = tx.objectStore('songs');
       for (const song of [
@@ -170,6 +171,7 @@ export async function ensureInitialLocalSeed(): Promise<void> {
         ...BHAJAN_1_SONGS,
         ...BHAJAN_1_AYYAPPAN_SONGS,
         ...BHAJAN_1_EXTRA_SONGS,
+        ...COMMUNITY_BHAJAN_SONGS,
       ]) {
         const existing = await songStore.get(song.id);
         if (!existing || song.updated_at >= existing.updated_at) {
@@ -180,7 +182,7 @@ export async function ensureInitialLocalSeed(): Promise<void> {
       await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-      await tx.objectStore('meta').put({ key: 'songs_complete_v4', value: true });
+      await tx.objectStore('meta').put({ key: 'songs_complete_v5', value: true });
       await tx.done;
     }
   }
