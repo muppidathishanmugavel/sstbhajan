@@ -158,25 +158,29 @@ export async function ensureInitialLocalSeed(): Promise<void> {
     await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
     await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-    await tx.objectStore('meta').put({ key: 'songs_complete_v3', value: true });
+    await tx.objectStore('meta').put({ key: 'songs_complete_v4', value: true });
     await tx.done;
   } else {
-    const completeV3 = await db.get('meta', 'songs_complete_v3');
-    if (!completeV3) {
+    const completeV4 = await db.get('meta', 'songs_complete_v4');
+    if (!completeV4) {
       const tx = db.transaction(['songs', 'meta'], 'readwrite');
+      const songStore = tx.objectStore('songs');
       for (const song of [
         ...BHAJAN_SST_2_SONGS,
         ...BHAJAN_1_SONGS,
         ...BHAJAN_1_AYYAPPAN_SONGS,
         ...BHAJAN_1_EXTRA_SONGS,
       ]) {
-        await tx.objectStore('songs').put(song);
+        const existing = await songStore.get(song.id);
+        if (!existing || song.updated_at >= existing.updated_at) {
+          await songStore.put(song);
+        }
       }
       await tx.objectStore('meta').put({ key: 'bhajan_sst_2_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'bhajan_1_ayyappan_seeded', value: true });
       await tx.objectStore('meta').put({ key: 'clean_titles_v2', value: true });
-      await tx.objectStore('meta').put({ key: 'songs_complete_v3', value: true });
+      await tx.objectStore('meta').put({ key: 'songs_complete_v4', value: true });
       await tx.done;
     }
   }
@@ -230,24 +234,20 @@ export async function deleteSongLocal(songId: string): Promise<void> {
 }
 
 /**
- * Sync cloud songs into IndexedDB without wiping existing local data if offline or partial.
- * Removes starter placeholder songs once real cloud songs exist, while keeping user favourites/bookmarks intact.
+ * Sync cloud songs into IndexedDB without wiping built-in book songs when cloud has fewer rows.
+ * Only replaces an existing local song when the cloud record is newer (or archived/deleted).
  */
 export async function mergeCloudSongsLocal(cloudSongs: Song[]): Promise<void> {
   const db = await getDb();
   const tx = db.transaction(['songs', 'meta'], 'readwrite');
   const store = tx.objectStore('songs');
 
-  if (cloudSongs.length > 0) {
-    // Clean up starter placeholder IDs only when cloud has real songs
-    for (const starter of STARTER_SONGS) {
-      await store.delete(starter.id);
-    }
-  }
-
   for (const song of cloudSongs) {
     if (song.status === 'published') {
-      await store.put(song);
+      const existing = await store.get(song.id);
+      if (!existing || !existing.updated_at || song.updated_at >= existing.updated_at) {
+        await store.put(song);
+      }
     } else {
       await store.delete(song.id);
     }

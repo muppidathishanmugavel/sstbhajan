@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const BHAJAN_1_AYYAPPAN_TIME = '2026-02-03T06:00:00.000Z';
+const BHAJAN_1_AYYAPPAN_TIME = '2026-12-15T14:15:00.000Z';
 
 export const BHAJAN_1_AYYAPPAN_SONGS: Song[] = [
   {
