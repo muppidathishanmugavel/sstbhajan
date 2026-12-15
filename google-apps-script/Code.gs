@@ -222,21 +222,45 @@ function saveDriveFileIfAny_(ss, fileName, dataUrl) {
     var folders = DriveApp.getFoldersByName(folderName);
     var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
     var file = folder.createFile(blob);
-    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
     return file.getUrl();
   } catch (err) {
     return '';
   }
 }
 
+/**
+ * Prevent spreadsheet formula injection (=, +, -, @) from untrusted public forms.
+ */
+function sanitizeCellText_(val, maxLen) {
+  var s = String(val === undefined || val === null ? '' : val).slice(0, maxLen || 15000);
+  if (/^[=+\-@\t\r]/.test(s)) {
+    return "'" + s;
+  }
+  return s;
+}
+
 function requireAdmin_(body) {
+  var cache = CacheService.getScriptCache();
+  var lockKey = 'admin_lockout';
+  var failKey = 'admin_fail_count';
+  if (cache.get(lockKey)) {
+    throw new Error('பல தவறான முயற்சிகள்: 15 நிமிடங்களுக்குப் பிறகு மீண்டும் முயலவும்.');
+  }
+
   var expected = getAdminPasscode_();
   if (!expected) {
     throw new Error('ADMIN_PASSCODE Script Property is not set in Google Apps Script.');
   }
   if (!body || String(body.adminPasscode || '') !== String(expected)) {
+    var fails = Number(cache.get(failKey) || '0') + 1;
+    cache.put(failKey, String(fails), 900);
+    if (fails >= 5) {
+      cache.put(lockKey, '1', 900);
+    }
     throw new Error('தவறான நிர்வாகி கடவுச்சொல்.');
   }
+  cache.remove(failKey);
 }
 
 function doGet(e) {
@@ -330,17 +354,17 @@ function doPost(e) {
       var driveUrl = saveDriveFileIfAny_(ss, p.file_name, p.file_data_url);
       var subRow = {
         id: p.id || 'sub-' + Date.now(),
-        submission_type: p.submission_type || 'typed',
-        title: p.title || '',
-        category_id: p.category_id || '',
-        category_name_ta: p.category_name_ta || '',
-        lyrics: p.lyrics || '',
-        author: p.author || '',
-        notes: p.notes || '',
-        contact_info: p.contact_info || '',
-        file_name: p.file_name || '',
+        submission_type: p.submission_type === 'upload' ? 'upload' : 'typed',
+        title: sanitizeCellText_(p.title, 200),
+        category_id: sanitizeCellText_(p.category_id, 80),
+        category_name_ta: sanitizeCellText_(p.category_name_ta, 120),
+        lyrics: sanitizeCellText_(p.lyrics, 20000),
+        author: sanitizeCellText_(p.author, 150),
+        notes: sanitizeCellText_(p.notes, 500),
+        contact_info: sanitizeCellText_(p.contact_info, 150),
+        file_name: sanitizeCellText_(p.file_name, 200),
         file_data_url: driveUrl,
-        extracted_text: p.extracted_text || '',
+        extracted_text: sanitizeCellText_(p.extracted_text, 20000),
         status: 'pending',
         admin_note: '',
         published_song_id: '',
@@ -368,14 +392,14 @@ function doPost(e) {
       var sugRow = {
         id: sp.id || 'sug-' + Date.now(),
         report_type: sp.report_type || 'new_song',
-        related_song_id: sp.related_song_id || '',
-        song_name: sp.song_name || '',
-        deity_name: sp.deity_name || '',
-        details_or_lyrics: sp.details_or_lyrics || '',
-        source_reference: sp.source_reference || '',
-        sender_name: sp.sender_name || '',
-        sender_area: sp.sender_area || '',
-        sender_mobile: sp.sender_mobile || '',
+        related_song_id: sanitizeCellText_(sp.related_song_id, 80),
+        song_name: sanitizeCellText_(sp.song_name, 200),
+        deity_name: sanitizeCellText_(sp.deity_name, 120),
+        details_or_lyrics: sanitizeCellText_(sp.details_or_lyrics, 15000),
+        source_reference: sanitizeCellText_(sp.source_reference, 300),
+        sender_name: sanitizeCellText_(sp.sender_name, 120),
+        sender_area: sanitizeCellText_(sp.sender_area, 120),
+        sender_mobile: sanitizeCellText_(sp.sender_mobile, 30),
         attachment_names: names,
         attachment_data_urls: urls,
         status: 'pending',
@@ -404,30 +428,30 @@ function doPost(e) {
         subrSheet.getRange(1, 5).setValue('district');
       }
 
-      // Deduplicate by email if already registered
+      // Deduplicate by email if already registered; preserve existing personal info if already present
       var existingRows = readSheetObjects_(subrSheet);
-      var existingId = '';
-      var existingCreated = now;
+      var existingRow = null;
       for (var sIdx = 0; sIdx < existingRows.length; sIdx++) {
         if (String(existingRows[sIdx].email || '').trim().toLowerCase() === cleanEmail) {
-          existingId = String(existingRows[sIdx].id);
-          existingCreated = String(existingRows[sIdx].created_at || now);
+          existingRow = existingRows[sIdx];
           break;
         }
       }
 
       var subrRow = {
-        id: existingId || sb.id || 'usr-' + Date.now(),
-        email: cleanEmail,
-        name: String(sb.name || ''),
-        village: String(sb.village || ''),
-        district: String(sb.district || ''),
-        installed_pwa: Boolean(sb.installed_pwa),
+        id: (existingRow && String(existingRow.id)) || sb.id || 'usr-' + Date.now(),
+        email: sanitizeCellText_(cleanEmail, 160),
+        name: sanitizeCellText_((existingRow && existingRow.name) || sb.name || '', 120),
+        village: sanitizeCellText_((existingRow && existingRow.village) || sb.village || '', 120),
+        district: sanitizeCellText_((existingRow && existingRow.district) || sb.district || '', 120),
+        installed_pwa: Boolean(sb.installed_pwa || (existingRow && existingRow.installed_pwa)),
         notification_enabled: Boolean(sb.notification_enabled),
-        preferred_time: String(sb.preferred_time || '19:00'),
-        push_subscription_json: sb.push_subscription_json ? String(sb.push_subscription_json) : '',
-        device_info: String(sb.device_info || ''),
-        created_at: existingCreated,
+        preferred_time: String(sb.preferred_time || '19:00').slice(0, 10),
+        push_subscription_json: sb.push_subscription_json
+          ? String(sb.push_subscription_json).slice(0, 4000)
+          : (existingRow && String(existingRow.push_subscription_json || '')) || '',
+        device_info: sanitizeCellText_(sb.device_info, 160),
+        created_at: (existingRow && String(existingRow.created_at || now)) || now,
         updated_at: now,
       };
       var subrHeaders = subrSheet.getRange(1, 1, 1, subrSheet.getLastColumn()).getValues()[0];

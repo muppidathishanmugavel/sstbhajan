@@ -18,7 +18,7 @@ export default async function handler(req: Req, res: Res) {
 
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = req.headers.authorization;
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     res.status(401).json({ ok: false, error: 'Unauthorized' });
     return;
   }

@@ -1908,6 +1908,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               <button
                 type="button"
                 onClick={() => {
+                  const safeCsv = (v: string) => {
+                    const s = (v ?? '').replace(/"/g, '""');
+                    return `"${/^[=+\-@\t\r]/.test(s) ? "'" + s : s}"`;
+                  };
                   const csvRows = [
                     [
                       'பெயர்',
@@ -1920,13 +1924,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     ].join(','),
                     ...subscribers.map((sr) =>
                       [
-                        `"${(sr.name ?? '').replace(/"/g, '""')}"`,
-                        `"${sr.email}"`,
-                        `"${(sr.village ?? '').replace(/"/g, '""')}"`,
-                        `"${(sr.district ?? '').replace(/"/g, '""')}"`,
+                        safeCsv(sr.name ?? ''),
+                        safeCsv(sr.email),
+                        safeCsv(sr.village ?? ''),
+                        safeCsv(sr.district ?? ''),
                         sr.installed_pwa ? 'ஆம்' : 'இல்லை',
                         sr.notification_enabled ? 'ஆம்' : 'இல்லை',
-                        `"${sr.created_at}"`,
+                        safeCsv(sr.created_at),
                       ].join(',')
                     ),
                   ];
