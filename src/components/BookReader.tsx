@@ -5,10 +5,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
   Heart,
   Maximize2,
   Minimize2,
@@ -78,7 +76,6 @@ export const BookReader: React.FC<BookReaderProps> = ({
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [showInSongSearch, setShowInSongSearch] = useState<boolean>(false);
   const [inSongQuery, setInSongQuery] = useState<string>('');
-  const [copied, setCopied] = useState<boolean>(false);
 
   const readerRootRef = useRef<HTMLDivElement>(null);
   const pagesSourceRef = useRef<HTMLDivElement>(null);
@@ -294,20 +291,30 @@ export const BookReader: React.FC<BookReaderProps> = ({
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  const handleCopyLyrics = async () => {
-    const fullText = `${song.title}\n(${category?.name_ta ?? 'Sri Bhakti'})\n\n${song.lyrics}\n\n— Sri Bhakti – தமிழ் பக்திப் பாடல்கள்`;
-    try {
-      await navigator.clipboard.writeText(fullText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const handleShareInvite = async () => {
+    const appUrl =
+      typeof window !== 'undefined' && window.location.origin
+        ? window.location.origin
+        : 'https://sstbhajan.vercel.app';
+    const inviteText = `🙏 *Sri Bhakti – தமிழ் பக்திப் பாடல்கள்*\n\n📖 *"${song.title}"* (${category?.name_ta ?? 'பக்திப் பாடல்'}) மற்றும் பாரம்பரிய தமிழ் பஜனைப் பாடல்களைப் படிக்கவும், இணையம் இல்லாமலும் (Offline) பயன்படுத்தவும் *Sri Bhakti* செயலியைத் திறந்து Install செய்யுங்கள்:\n\n🔗 ${appUrl}`;
 
-  const handleWhatsAppShare = () => {
-    const shareText = `*${song.title}*\n_${category?.name_ta ?? 'தமிழ் பக்திப் பாடல்'}_\n\n${song.lyrics}\n\n📖 Sri Bhakti – தமிழ் பக்திப் பாடல்கள்`;
-    const url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    const isTouchDevice =
+      typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+
+    if (isTouchDevice && typeof navigator !== 'undefined' && 'share' in navigator) {
+      try {
+        await navigator.share({
+          title: `${song.title} – Sri Bhakti`,
+          text: inviteText,
+          url: appUrl,
+        });
+        return;
+      } catch (err) {
+        if ((err as { name?: string })?.name === 'AbortError') return;
+      }
+    }
+
+    const url = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -448,24 +455,12 @@ export const BookReader: React.FC<BookReaderProps> = ({
 
             <button
               type="button"
-              onClick={handleCopyLyrics}
-              className="p-2 rounded-xl border border-[#C6922C]/50 bg-[#FBF6EC] hover:bg-[#EFE2C6] text-[#5B1A18] inline-flex items-center gap-1.5"
-              title="வரிகளை நகலெடுக்க"
-            >
-              {copied ? <Check className="w-4 h-4 text-green-700" /> : <Copy className="w-4 h-4" />}
-              <span className="hidden lg:inline text-xs font-medium">
-                {copied ? 'நகலெடுக்கப்பட்டது' : 'நகலெடு'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleWhatsAppShare}
+              onClick={handleShareInvite}
               className="p-2 rounded-xl border border-[#C6922C]/50 bg-[#FBF6EC] hover:bg-[#E7F4E8] text-[#1E6B38] inline-flex items-center gap-1.5"
-              title="வாட்ஸ்அப்பில் பகிர"
+              title="செயலியைத் திறக்க & நிறுவ நண்பர்களுடன் பகிர"
             >
               <Share2 className="w-4 h-4" />
-              <span className="hidden lg:inline text-xs font-medium">வாட்ஸ்அப்</span>
+              <span className="hidden lg:inline text-xs font-medium">பகிர்</span>
             </button>
 
             <button
@@ -629,7 +624,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
                 </div>
 
                 <div
-                  className="flex-1 min-h-0 overflow-y-auto pr-1 font-tamil-serif text-[#2E160E] whitespace-pre-line leading-[1.8]"
+                  className="flex-1 min-h-0 overflow-y-auto pr-1 font-tamil-serif text-[#2E160E] whitespace-pre-line leading-[1.8] select-none"
                   style={{ fontSize: `${fontSize}px` }}
                 >
                   {highlightMatches(page.text, inSongQuery)}
