@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:05:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -649,6 +649,38 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 93,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-23',
+    title: 'ஓம் கணேச பாஹிமாம் ரக்ஷமாம்',
+    normalized_title: 'ஓம் கணேச பாஹிமாம் ரக்ஷமாம்',
+    category_id: 'cat-vinayagar',
+    lyrics: `ஓம் கணேச ஓம் கணேச
+ஓம் கணேச பாஹிமாம்
+ஓம் கணேச ஓம் கணேச
+ஓம் கணேச ரக்ஷமாம்
+
+ஜெய கணேச ஜெய கணேச
+ஜெய கணேச பாஹிமாம்
+ஜெய கணேச ஜெய கணேச
+ஜெய கணேச ரக்ஷமாம்
+
+ஸ்ரீ கணேச ஸ்ரீ கணேச
+ஸ்ரீ கணேச பாஹிமாம்
+ஸ்ரீ கணேச ஸ்ரீ கணேச
+ஸ்ரீ கணேச ரக்ஷமாம்
+
+ஜெய கணேச பாஹிமாம்
+ஸ்ரீ கணேச ரக்ஷமாம்
+ஸ்ரீ கணேச ரக்ஷமாம்
+ஜெய கணேச பாஹிமாம்`,
+    author: 'பாரம்பரிய விநாயகர் நாமாவளி',
+    notes: '',
+    is_featured: false,
+    book_page_order: 94,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
