@@ -2,6 +2,12 @@
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
+  "crons": [
+    {
+      "path": "/api/send-daily-push",
+      "schedule": "30 13 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/sw.js",

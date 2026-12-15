@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
+      includeAssets: ['logo.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'sw-push.js'],
       manifest: {
         name: 'SST BHAJAN – தமிழ் பக்திப் பாடல்கள்',
         short_name: 'SST BHAJAN',
@@ -38,6 +38,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['/sw-push.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,mjs}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: '/index.html',

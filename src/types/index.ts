@@ -110,9 +110,24 @@ export interface ContributionLog {
   created_at: string;
 }
 
+export interface SubscriberRecord {
+  id: string;
+  email: string;
+  name?: string;
+  village?: string;
+  district?: string;
+  installed_pwa: boolean;
+  notification_enabled: boolean;
+  preferred_time: string;
+  push_subscription_json?: string;
+  device_info?: string;
+  created_at: string;
+  updated_at?: string;
+}
+
 export interface OfflineOutboxItem {
   id: string;
-  kind: 'submission' | 'suggestion';
+  kind: 'submission' | 'suggestion' | 'subscriber';
   payload: Record<string, unknown>;
   file_blob?: Blob;
   file_name?: string;

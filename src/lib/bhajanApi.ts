@@ -8,12 +8,14 @@ import {
   getAllSongsLocal,
   getLocalLogs,
   getLocalSubmissions,
+  getLocalSubscribers,
   getLocalSuggestions,
   getMetaLocal,
   getOutboxItemsLocal,
   markCategoryDownloadedLocal,
   mergeCloudSongsLocal,
   putLocalSubmission,
+  putLocalSubscriber,
   putLocalSuggestion,
   removeOutboxItemLocal,
   replaceCategoriesFromCloud,
@@ -28,6 +30,7 @@ import type {
   Song,
   SongSubmission,
   SongSuggestion,
+  SubscriberRecord,
 } from '../types';
 import { normalizeTamilText, slugifyCategory } from '../utils/tamil';
 
@@ -454,6 +457,10 @@ export async function syncPendingOutbox(): Promise<{ synced: number; failed: num
             file_data_url: fileDataUrl,
           },
         });
+      } else if (item.kind === 'subscriber') {
+        await callGoogleSheetPost('registerSubscriber', {
+          payload: item.payload,
+        });
       } else {
         const p = item.payload as Record<string, string | null>;
         const names: string[] = [];
@@ -710,14 +717,69 @@ export async function adminDeleteCategory(cat: Category): Promise<void> {
   await adminLogAction('category_deleted', 'category', cat.id, `வகை நீக்கப்பட்டது: ${cat.name_ta}`);
 }
 
+export async function registerAppSubscriber(params: {
+  email: string;
+  name?: string;
+  village?: string;
+  district?: string;
+  installed_pwa: boolean;
+  notification_enabled: boolean;
+  push_subscription_json?: string;
+}): Promise<{ queuedOffline: boolean }> {
+  const cleanEmail = params.email.trim().toLowerCase();
+  if (!cleanEmail || !cleanEmail.includes('@')) {
+    throw new Error('சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.');
+  }
+  const now = new Date().toISOString();
+  const id = `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const deviceInfo =
+    typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 120) : 'web';
+
+  const record: SubscriberRecord = {
+    id,
+    email: cleanEmail,
+    name: params.name?.trim() || '',
+    village: params.village?.trim() || '',
+    district: params.district?.trim() || '',
+    installed_pwa: params.installed_pwa,
+    notification_enabled: params.notification_enabled,
+    preferred_time: '19:00',
+    push_subscription_json: params.push_subscription_json || '',
+    device_info: deviceInfo,
+    created_at: now,
+    updated_at: now,
+  };
+
+  await putLocalSubscriber(record);
+  await setMetaLocal('subscriber_email', cleanEmail);
+  await setMetaLocal('subscriber_registered_at', now);
+
+  if (!navigator.onLine || !isGoogleSheetConfigured()) {
+    if (isGoogleSheetConfigured()) {
+      await addOutboxItemLocal({
+        id,
+        kind: 'subscriber',
+        payload: { ...record },
+        created_at: now,
+      });
+    }
+    return { queuedOffline: !navigator.onLine };
+  }
+
+  await callGoogleSheetPost('registerSubscriber', { payload: record });
+  return { queuedOffline: false };
+}
+
 export async function adminLoadAllQueues(): Promise<{
   submissions: SongSubmission[];
   suggestions: SongSuggestion[];
   logs: ContributionLog[];
+  subscribers: SubscriberRecord[];
 }> {
   const localSubs = await getLocalSubmissions();
   const localSugs = await getLocalSuggestions();
   const localLogs = await getLocalLogs();
+  const localSubrs = await getLocalSubscribers();
 
   if (navigator.onLine && isGoogleSheetConfigured()) {
     try {
@@ -725,6 +787,7 @@ export async function adminLoadAllQueues(): Promise<{
         submissions?: SongSubmission[];
         suggestions?: SongSuggestion[];
         logs?: ContributionLog[];
+        subscribers?: SubscriberRecord[];
       }>('getAdminQueues', { adminPasscode: getActiveAdminPasscode() });
 
       const subMap = new Map<string, SongSubmission>();
@@ -739,6 +802,10 @@ export async function adminLoadAllQueues(): Promise<{
       for (const l of localLogs) logMap.set(l.id, l);
       for (const l of data.logs ?? []) logMap.set(l.id, l);
 
+      const subrMap = new Map<string, SubscriberRecord>();
+      for (const sr of localSubrs) subrMap.set(sr.email.toLowerCase(), sr);
+      for (const sr of data.subscribers ?? []) subrMap.set(sr.email.toLowerCase(), sr);
+
       return {
         submissions: Array.from(subMap.values()).sort((a, b) =>
           b.created_at.localeCompare(a.created_at)
@@ -749,13 +816,21 @@ export async function adminLoadAllQueues(): Promise<{
         logs: Array.from(logMap.values()).sort((a, b) =>
           b.created_at.localeCompare(a.created_at)
         ),
+        subscribers: Array.from(subrMap.values()).sort((a, b) =>
+          b.created_at.localeCompare(a.created_at)
+        ),
       };
     } catch {
       // Fall back to local queues if offline or sheet request failed
     }
   }
 
-  return { submissions: localSubs, suggestions: localSugs, logs: localLogs };
+  return {
+    submissions: localSubs,
+    suggestions: localSugs,
+    logs: localLogs,
+    subscribers: localSubrs,
+  };
 }
 
 export async function adminApproveSubmission(

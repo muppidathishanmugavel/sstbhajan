@@ -20,6 +20,7 @@ var SHEET_NAMES = {
   SONGS: 'Songs',
   SUBMISSIONS: 'Submissions',
   SUGGESTIONS: 'Suggestions',
+  SUBSCRIBERS: 'Subscribers',
   LOGS: 'Logs',
 };
 
@@ -140,6 +141,21 @@ function setupSheets() {
     'target_id',
     'summary_ta',
     'created_at',
+  ]);
+
+  getOrCreateSheet_(ss, SHEET_NAMES.SUBSCRIBERS, [
+    'id',
+    'email',
+    'name',
+    'village',
+    'district',
+    'installed_pwa',
+    'notification_enabled',
+    'preferred_time',
+    'push_subscription_json',
+    'device_info',
+    'created_at',
+    'updated_at',
   ]);
 }
 
@@ -270,6 +286,33 @@ function doGet(e) {
   }
 }
 
+/**
+ * Optional: Set a daily Time-driven Trigger (7pm-8pm IST) in Apps Script
+ * to also email all registered subscribers a gentle devotional reminder.
+ */
+function sendDailyEveningEmailReminders() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var rows = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS));
+  var appUrl = 'https://sstbhajan.vercel.app';
+  var subject = 'SST BHAJAN – மாலை 7 மணி பஜனைப் பாடல்கள் நினைவூட்டல்';
+  var body =
+    'வணக்கம்!\n\n' +
+    'மாலை 7 மணி வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
+    appUrl +
+    '\n\n— சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை';
+
+  for (var i = 0; i < rows.length; i++) {
+    var email = String(rows[i].email || '').trim();
+    if (email && email.indexOf('@') !== -1) {
+      try {
+        MailApp.sendEmail(email, subject, body);
+      } catch (e) {
+        // Ignore individual bounce
+      }
+    }
+  }
+}
+
 function doPost(e) {
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -344,6 +387,76 @@ function doPost(e) {
       return jsonOutput_({ ok: true, id: sugRow.id });
     }
 
+    if (action === 'registerSubscriber') {
+      var subrSheet = getOrCreateSheet_(ss, SHEET_NAMES.SUBSCRIBERS, [
+        'id', 'email', 'name', 'village', 'district', 'installed_pwa', 'notification_enabled',
+        'preferred_time', 'push_subscription_json', 'device_info', 'created_at', 'updated_at',
+      ]);
+      var sb = body.payload || {};
+      var cleanEmail = String(sb.email || '').trim().toLowerCase();
+      if (!cleanEmail) throw new Error('Email is required');
+
+      // Ensure village & district columns exist if sheet was created earlier
+      var curHeaders = subrSheet.getRange(1, 1, 1, subrSheet.getLastColumn()).getValues()[0];
+      if (curHeaders.indexOf('village') === -1) {
+        subrSheet.insertColumnsAfter(3, 2);
+        subrSheet.getRange(1, 4).setValue('village');
+        subrSheet.getRange(1, 5).setValue('district');
+      }
+
+      // Deduplicate by email if already registered
+      var existingRows = readSheetObjects_(subrSheet);
+      var existingId = '';
+      var existingCreated = now;
+      for (var sIdx = 0; sIdx < existingRows.length; sIdx++) {
+        if (String(existingRows[sIdx].email || '').trim().toLowerCase() === cleanEmail) {
+          existingId = String(existingRows[sIdx].id);
+          existingCreated = String(existingRows[sIdx].created_at || now);
+          break;
+        }
+      }
+
+      var subrRow = {
+        id: existingId || sb.id || 'usr-' + Date.now(),
+        email: cleanEmail,
+        name: String(sb.name || ''),
+        village: String(sb.village || ''),
+        district: String(sb.district || ''),
+        installed_pwa: Boolean(sb.installed_pwa),
+        notification_enabled: Boolean(sb.notification_enabled),
+        preferred_time: String(sb.preferred_time || '19:00'),
+        push_subscription_json: sb.push_subscription_json ? String(sb.push_subscription_json) : '',
+        device_info: String(sb.device_info || ''),
+        created_at: existingCreated,
+        updated_at: now,
+      };
+      var subrHeaders = subrSheet.getRange(1, 1, 1, subrSheet.getLastColumn()).getValues()[0];
+      upsertRowById_(subrSheet, subrHeaders, subrRow);
+      return jsonOutput_({ ok: true, id: subrRow.id });
+    }
+
+    // Cron / Push Fetch endpoint (protected by CRON_SECRET or ADMIN_PASSCODE)
+    if (action === 'getPushSubscribers') {
+      var cronSecret = PropertiesService.getScriptProperties().getProperty('CRON_SECRET') || '';
+      var adminPass = getAdminPasscode_();
+      var provided = String(body.secret || body.adminPasscode || '');
+      if (!provided || (provided !== adminPass && (!cronSecret || provided !== cronSecret))) {
+        throw new Error('Unauthorized');
+      }
+      var list = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS))
+        .filter(function (r) {
+          return Boolean(r.push_subscription_json);
+        })
+        .map(function (r) {
+          return {
+            id: String(r.id),
+            email: String(r.email || ''),
+            push_subscription_json: String(r.push_subscription_json || ''),
+          };
+        });
+      return jsonOutput_({ ok: true, subscribers: list });
+    }
+
     // All actions below require Admin Passcode
     requireAdmin_(body);
 
@@ -400,7 +513,30 @@ function doPost(e) {
       });
 
       var logs = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.LOGS));
-      return jsonOutput_({ ok: true, submissions: submissions, suggestions: suggestions, logs: logs });
+      var subscribers = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS)).map(function (r) {
+        return {
+          id: String(r.id),
+          email: String(r.email || ''),
+          name: String(r.name || ''),
+          village: String(r.village || ''),
+          district: String(r.district || ''),
+          installed_pwa: r.installed_pwa === true || String(r.installed_pwa).toLowerCase() === 'true',
+          notification_enabled:
+            r.notification_enabled === true || String(r.notification_enabled).toLowerCase() === 'true',
+          preferred_time: String(r.preferred_time || '19:00'),
+          push_subscription_json: String(r.push_subscription_json || ''),
+          device_info: String(r.device_info || ''),
+          created_at: String(r.created_at || ''),
+          updated_at: String(r.updated_at || ''),
+        };
+      });
+      return jsonOutput_({
+        ok: true,
+        submissions: submissions,
+        suggestions: suggestions,
+        logs: logs,
+        subscribers: subscribers,
+      });
     }
 
     if (action === 'saveSong') {
@@ -469,5 +605,32 @@ function doPost(e) {
     return jsonOutput_({ ok: false, error: 'Unknown action' });
   } catch (err) {
     return jsonOutput_({ ok: false, error: err.message });
+  }
+}
+
+/**
+ * Optional: Set a daily Time-driven Trigger (7pm-8pm IST) in Apps Script
+ * to also email all registered subscribers a gentle devotional reminder.
+ */
+function sendDailyEveningEmailReminders() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var rows = readSheetObjects_(ss.getSheetByName(SHEET_NAMES.SUBSCRIBERS));
+  var appUrl = 'https://sstbhajan.vercel.app';
+  var subject = 'SST BHAJAN – மாலை 7 மணி பஜனைப் பாடல்கள் நினைவூட்டல்';
+  var body =
+    'வணக்கம்!\n\n' +
+    'மாலை 7 மணி வழிபாட்டு நேரத்திற்கான தமிழ் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்:\n' +
+    appUrl +
+    '\n\n— சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை';
+
+  for (var i = 0; i < rows.length; i++) {
+    var email = String(rows[i].email || '').trim();
+    if (email && email.indexOf('@') !== -1) {
+      try {
+        MailApp.sendEmail(email, subject, body);
+      } catch (e) {
+        // Ignore individual bounce
+      }
+    }
   }
 }

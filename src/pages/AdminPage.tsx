@@ -27,6 +27,7 @@ import type {
   Song,
   SongSubmission,
   SongSuggestion,
+  SubscriberRecord,
 } from '../types';
 import {
   adminApproveSubmission,
@@ -125,6 +126,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [submissions, setSubmissions] = useState<SongSubmission[]>([]);
   const [suggestions, setSuggestions] = useState<SongSuggestion[]>([]);
   const [logs, setLogs] = useState<ContributionLog[]>([]);
+  const [subscribers, setSubscribers] = useState<SubscriberRecord[]>([]);
   const [loadingAdminData, setLoadingAdminData] = useState(false);
 
   // Selected submission editor
@@ -163,6 +165,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setSubmissions(res.submissions);
       setSuggestions(res.suggestions);
       setLogs(res.logs);
+      setSubscribers(res.subscribers);
     } catch (err) {
       setBannerErr(
         err instanceof Error ? err.message : 'நிர்வாகத் தரவுகளைப் பெறுவதில் சிக்கல்.'
@@ -1894,6 +1897,89 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </button>
             </div>
           </div>
+
+          <TempleDivider />
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-tamil-serif text-base font-bold text-[#5B1A18]">
+              நிறுவியவர்கள் & 7 மணி நினைவூட்டல் சந்தாதாரர்கள் ({subscribers.length})
+            </h3>
+            {subscribers.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const csvRows = [
+                    [
+                      'பெயர்',
+                      'மின்னஞ்சல்',
+                      'ஊர் / கிராமம்',
+                      'மாவட்டம்',
+                      'PWA நிறுவல்',
+                      '7 மணி அறிவிப்பு',
+                      'பதிவு தேதி',
+                    ].join(','),
+                    ...subscribers.map((sr) =>
+                      [
+                        `"${(sr.name ?? '').replace(/"/g, '""')}"`,
+                        `"${sr.email}"`,
+                        `"${(sr.village ?? '').replace(/"/g, '""')}"`,
+                        `"${(sr.district ?? '').replace(/"/g, '""')}"`,
+                        sr.installed_pwa ? 'ஆம்' : 'இல்லை',
+                        sr.notification_enabled ? 'ஆம்' : 'இல்லை',
+                        `"${sr.created_at}"`,
+                      ].join(',')
+                    ),
+                  ];
+                  const blob = new Blob(['\uFEFF' + csvRows.join('\n')], {
+                    type: 'text/csv;charset=utf-8;',
+                  });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `sst-bhajan-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-[#5B1A18] text-[#F8E7BD] text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Excel (CSV) பதிவிறக்கு</span>
+              </button>
+            )}
+          </div>
+          {subscribers.length === 0 ? (
+            <p className="text-sm text-[#6E4E3A]">இன்னும் மின்னஞ்சல் சந்தாதாரர்கள் பதிவு செய்யவில்லை.</p>
+          ) : (
+            <div className="divide-y divide-[#C6922C]/30 max-h-[300px] overflow-y-auto">
+              {subscribers.map((sr) => (
+                <div key={sr.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <span className="font-bold text-[#5B1A18]">{sr.email}</span>
+                    {sr.name ? <span className="text-[#6E4E3A]"> • {sr.name}</span> : null}
+                    {sr.village || sr.district ? (
+                      <span className="text-[#8C4A27]">
+                        {' '}
+                        • {[sr.village, sr.district].filter(Boolean).join(', ')}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {sr.installed_pwa && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#E7F4E8] text-[#284B1C] font-semibold">
+                        PWA நிறுவப்பட்டது
+                      </span>
+                    )}
+                    {sr.notification_enabled && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#6B4611] font-semibold">
+                        7 PM அறிவிப்பு
+                      </span>
+                    )}
+                    <span className="text-[#8C4A27]">{formatTamilDate(sr.created_at)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           <TempleDivider />
 

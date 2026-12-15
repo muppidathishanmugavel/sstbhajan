@@ -195,16 +195,18 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {canInstallPwa && (
-                <button
-                  type="button"
-                  onClick={onInstallPwa}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#5B1A18] text-[#F8E7BD] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2"
-                >
-                  <Smartphone className="w-4 h-4" />
-                  <span>செயலியாக நிறுவுக (PWA)</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={onInstallPwa}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#5B1A18] text-[#F8E7BD] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>
+                  {canInstallPwa
+                    ? 'செயலியாக நிறுவுக (PWA) & 7 மணி நினைவூட்டல்'
+                    : '7 மணி நினைவூட்டல் & மின்னஞ்சல் பதிவு'}
+                </span>
+              </button>
 
               <button
                 type="button"

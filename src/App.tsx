@@ -30,6 +30,8 @@ import {
 } from './lib/bhajanApi';
 import { BookNavigation } from './components/BookNavigation';
 import { BookReader } from './components/BookReader';
+import { InstallReminderModal } from './components/InstallReminderModal';
+import { startDaily7PmScheduler } from './lib/notifications';
 import { HomeCoverPage } from './pages/HomeCoverPage';
 import {
   AllSongsSearchPage,
@@ -74,6 +76,8 @@ export function App() {
 
   const deferredInstallPromptRef = useRef<BeforeInstallPromptEvent | null>(null);
   const [canInstallPwa, setCanInstallPwa] = useState(false);
+  const [showInstallModal, setShowInstallModal] = useState(false);
+  const [savedSubscriberEmail, setSavedSubscriberEmail] = useState('');
 
   const refreshLocalMeta = useCallback(async () => {
     const [favs, bms, prog, searches, dls, outbox, synced] = await Promise.all([
@@ -103,9 +107,24 @@ export function App() {
 
   useEffect(() => {
     let mounted = true;
+    let promptTimer: number | undefined;
+    const stopScheduler = startDaily7PmScheduler();
+
     (async () => {
       try {
         await refreshBookData();
+        const existingEmail = await getMetaLocal<string>('subscriber_email');
+        if (mounted && existingEmail) {
+          setSavedSubscriberEmail(existingEmail);
+        } else if (
+          mounted &&
+          typeof window !== 'undefined' &&
+          !window.sessionStorage.getItem('sst_bhajan_install_prompt_dismissed')
+        ) {
+          promptTimer = window.setTimeout(() => {
+            if (mounted) setShowInstallModal(true);
+          }, 1200);
+        }
         if (navigator.onLine) {
           await syncPendingOutbox();
           await refreshLocalMeta();
@@ -137,6 +156,8 @@ export function App() {
 
     return () => {
       mounted = false;
+      stopScheduler();
+      if (promptTimer !== undefined) window.clearTimeout(promptTimer);
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleInstallPrompt);
@@ -240,13 +261,18 @@ export function App() {
     return res;
   };
 
-  const handleInstallPwa = async () => {
+  const handleTriggerNativeInstall = async (): Promise<boolean> => {
     const promptEvent = deferredInstallPromptRef.current;
-    if (!promptEvent) return;
+    if (!promptEvent) return false;
     await promptEvent.prompt();
-    await promptEvent.userChoice;
+    const choice = await promptEvent.userChoice;
     deferredInstallPromptRef.current = null;
     setCanInstallPwa(false);
+    return choice.outcome === 'accepted';
+  };
+
+  const handleInstallPwa = async () => {
+    setShowInstallModal(true);
   };
 
   if (loading) {
@@ -433,6 +459,13 @@ export function App() {
           </span>
           <button
             type="button"
+            onClick={() => setShowInstallModal(true)}
+            className="text-[#5B1A18] hover:underline font-semibold"
+          >
+            செயலி நிறுவல் & மாலை 7 மணி நினைவூட்டல்
+          </button>
+          <button
+            type="button"
             onClick={() => handleNavigate('admin')}
             className="text-[#5B1A18] hover:underline font-semibold"
           >
@@ -440,6 +473,23 @@ export function App() {
           </button>
         </div>
       </footer>
+
+      <InstallReminderModal
+        isOpen={showInstallModal}
+        canInstallPwa={canInstallPwa}
+        savedEmail={savedSubscriberEmail}
+        onTriggerNativeInstall={handleTriggerNativeInstall}
+        onClose={() => {
+          setShowInstallModal(false);
+          if (typeof window !== 'undefined') {
+            window.sessionStorage.setItem('sst_bhajan_install_prompt_dismissed', '1');
+          }
+        }}
+        onRegistered={(email) => {
+          setSavedSubscriberEmail(email);
+          void refreshLocalMeta();
+        }}
+      />
     </div>
   );
 }

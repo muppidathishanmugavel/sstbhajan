@@ -1,0 +1,193 @@
+import { getMetaLocal, setMetaLocal } from './indexedDb';
+
+const VAPID_PUBLIC_KEY = (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) || '';
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+export function isRunningAsInstalledPwa(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+export function isIosDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+export function getNotificationPermissionState(): NotificationPermission | 'unsupported' {
+  if (typeof window === 'undefined' || !('Notification' in window)) {
+    return 'unsupported';
+  }
+  return Notification.permission;
+}
+
+export async function showDevotionalNotification(isTest = false): Promise<boolean> {
+  if (typeof window === 'undefined' || !('Notification' in window)) return false;
+  if (Notification.permission !== 'granted') return false;
+
+  const title = isTest
+    ? 'SST BHAJAN – மாலை 7 மணி நினைவூட்டல் (சோதனை)'
+    : 'SST BHAJAN – மாலை 7 மணி பஜனை நேரம்';
+  const body =
+    'மாலை வழிபாட்டுப் பக்திப் பாடல்களைப் படிக்க SST BHAJAN டிஜிட்டல் புத்தகத்தைத் திறக்கவும்.';
+
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification(title, {
+        body,
+        icon: '/pwa-192x192.png',
+        badge: '/pwa-192x192.png',
+        tag: 'sst-bhajan-daily-7pm',
+        data: { url: '/' },
+      });
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+
+  try {
+    const n = new Notification(title, { body, icon: '/pwa-192x192.png' });
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function enableDaily7PmReminder(): Promise<{
+  permission: NotificationPermission | 'unsupported';
+  pushSubscriptionJson: string;
+}> {
+  if (typeof window === 'undefined' || !('Notification' in window)) {
+    return { permission: 'unsupported', pushSubscriptionJson: '' };
+  }
+
+  let permission = Notification.permission;
+  if (permission === 'default') {
+    permission = await Notification.requestPermission();
+  }
+
+  if (permission !== 'granted') {
+    return { permission, pushSubscriptionJson: '' };
+  }
+
+  await setMetaLocal('daily_7pm_reminder_enabled', true);
+
+  let pushSubscriptionJson = '';
+  if ('serviceWorker' in navigator) {
+    try {
+      const reg = await navigator.serviceWorker.ready;
+
+      // Register Periodic Background Sync (Chromium / Android PWA)
+      const periodicSync = (
+        reg as ServiceWorkerRegistration & {
+          periodicSync?: { register: (tag: string, opts: { minInterval: number }) => Promise<void> };
+        }
+      ).periodicSync;
+      if (periodicSync) {
+        try {
+          await periodicSync.register('sst-bhajan-daily-7pm', {
+            minInterval: 12 * 60 * 60 * 1000,
+          });
+        } catch {
+          // Periodic sync permission not granted by browser; continue gracefully
+        }
+      }
+
+      // Subscribe to Web Push if VAPID public key is configured
+      if ('PushManager' in window && VAPID_PUBLIC_KEY.trim()) {
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY.trim()),
+          });
+        }
+        pushSubscriptionJson = JSON.stringify(sub.toJSON());
+      }
+    } catch {
+      // Push subscription unavailable in this browser context
+    }
+  }
+
+  return { permission, pushSubscriptionJson };
+}
+
+function getTodayKey(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+    now.getDate()
+  ).padStart(2, '0')}`;
+}
+
+/**
+ * While the app/PWA is open or resumed in the evening, ensure a 7:00 PM reminder fires once per day.
+ */
+export function startDaily7PmScheduler(): () => void {
+  let timerId: number | undefined;
+
+  const checkAndTrigger = async () => {
+    const enabled = await getMetaLocal<boolean>('daily_7pm_reminder_enabled');
+    if (!enabled || getNotificationPermissionState() !== 'granted') return;
+
+    const now = new Date();
+    const today = getTodayKey();
+    const lastSentDate = await getMetaLocal<string>('last_7pm_reminder_date');
+
+    // Trigger at or after 19:00 (up to 21:30) once per day
+    if ((now.getHours() > 19 || (now.getHours() === 19 && now.getMinutes() >= 0)) && now.getHours() <= 21) {
+      if (lastSentDate !== today) {
+        const shown = await showDevotionalNotification(false);
+        if (shown) {
+          await setMetaLocal('last_7pm_reminder_date', today);
+        }
+      }
+    }
+  };
+
+  const scheduleNext = () => {
+    const now = new Date();
+    const next7Pm = new Date(now);
+    next7Pm.setHours(19, 0, 0, 0);
+    if (next7Pm.getTime() <= now.getTime()) {
+      next7Pm.setDate(next7Pm.getDate() + 1);
+    }
+    const ms = Math.min(next7Pm.getTime() - now.getTime(), 6 * 60 * 60 * 1000);
+    timerId = window.setTimeout(async () => {
+      await checkAndTrigger();
+      scheduleNext();
+    }, Math.max(5000, ms));
+  };
+
+  void checkAndTrigger();
+  scheduleNext();
+
+  const onVisible = () => {
+    if (document.visibilityState === 'visible') {
+      void checkAndTrigger();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisible);
+
+  return () => {
+    if (timerId !== undefined) window.clearTimeout(timerId);
+    document.removeEventListener('visibilitychange', onVisible);
+  };
+}

@@ -9,6 +9,7 @@ import type {
   Song,
   SongSubmission,
   SongSuggestion,
+  SubscriberRecord,
 } from '../types';
 import { DEFAULT_CATEGORIES, STARTER_SONGS } from '../data/defaultData';
 import { BHAJAN_SST_2_SONGS } from '../data/bhajanSst2Songs';
@@ -62,6 +63,10 @@ interface SstBhajanDB extends DBSchema {
     key: string;
     value: ContributionLog;
   };
+  localSubscribers: {
+    key: string;
+    value: SubscriberRecord;
+  };
   meta: {
     key: string;
     value: { key: string; value: unknown };
@@ -69,7 +74,7 @@ interface SstBhajanDB extends DBSchema {
 }
 
 const DB_NAME = 'sst-bhajan-digital-book-db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let dbPromise: Promise<IDBPDatabase<SstBhajanDB>> | null = null;
 
@@ -112,6 +117,9 @@ export function getDb(): Promise<IDBPDatabase<SstBhajanDB>> {
         }
         if (!db.objectStoreNames.contains('localLogs')) {
           db.createObjectStore('localLogs', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('localSubscribers')) {
+          db.createObjectStore('localSubscribers', { keyPath: 'id' });
         }
         if (!db.objectStoreNames.contains('meta')) {
           db.createObjectStore('meta', { keyPath: 'key' });
@@ -399,4 +407,15 @@ export async function getLocalLogs(): Promise<ContributionLog[]> {
 export async function addLocalLog(log: ContributionLog): Promise<void> {
   const db = await getDb();
   await db.put('localLogs', log);
+}
+
+export async function getLocalSubscribers(): Promise<SubscriberRecord[]> {
+  const db = await getDb();
+  const items = await db.getAll('localSubscribers');
+  return items.sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+export async function putLocalSubscriber(sub: SubscriberRecord): Promise<void> {
+  const db = await getDb();
+  await db.put('localSubscribers', sub);
 }
