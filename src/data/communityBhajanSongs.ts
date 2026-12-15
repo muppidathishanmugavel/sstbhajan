@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-16T04:00:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-16T04:30:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -2841,6 +2841,27 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: 'ஐயப்பன் பூஜை மற்றும் பஜனை நிறைவில் சொல்லப்படும் ஸ்ரீ தர்ம சாஸ்தா பஞ்சரத்ன ஸ்தோத்திரம்',
     is_featured: true,
     book_page_order: 128,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-58',
+    title: 'அறிந்தும் அறியாமலும் (பதினெட்டாம் படி நிறைவு சரணம்)',
+    normalized_title: 'அறிந்தும் அறியாமலும் பதினெட்டாம் படி நிறைவு சரணம்',
+    category_id: 'cat-ayyappan',
+    lyrics: `அறிந்தும், அறியாமலும், தெரிந்தும், தெரியாமலும் நாங்கள் செய்த
+சகல குற்றங்களையும் பொறுத்து காத்து இரட்சிக்க வேண்டும்.
+
+ஓம் சத்யமான பொன்னு பதினெட்டாம் படி மேல் வாழும்
+வில்லாளி வீரன், வீர மணிகண்டன்,
+காசி, ராமேஸ்வரம், பாண்டி, மலையாளம் அடக்கி ஆளும்,
+ஓம் ஸ்ரீ ஹரிஹர சுதன் ஆனந்த சித்தன்
+ஐயன் ஐயப்பசுவாமியே சரணம் ஐயப்பா!`,
+    author: 'பாரம்பரிய ஐயப்பன் நிறைவு சரணம்',
+    notes: 'ஐயப்பன் பூஜை மற்றும் பஜனை நிறைவில் சொல்லப்படும் மகா சரண மந்திரம்',
+    is_featured: true,
+    book_page_order: 129,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
