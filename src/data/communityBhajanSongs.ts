@@ -1,6 +1,6 @@
 import type { Song } from '../types';
 
-const COMMUNITY_BHAJAN_TIME = '2026-12-15T15:55:00.000Z';
+const COMMUNITY_BHAJAN_TIME = '2026-12-15T16:00:00.000Z';
 
 export const COMMUNITY_BHAJAN_SONGS: Song[] = [
   {
@@ -1102,6 +1102,38 @@ export const COMMUNITY_BHAJAN_SONGS: Song[] = [
     notes: '',
     is_featured: true,
     book_page_order: 100,
+    status: 'published',
+    created_at: COMMUNITY_BHAJAN_TIME,
+    updated_at: COMMUNITY_BHAJAN_TIME,
+  },
+  {
+    id: 'bhajan-web-30',
+    title: 'ஆடிடும் பெருமான் நடமாடிடும் பெருமான்',
+    normalized_title: 'ஆடிடும் பெருமான் நடமாடிடும் பெருமான்',
+    category_id: 'cat-shivan',
+    lyrics: `ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+ஆடாததை ஆட வைத்து தானும் ஆடும் பெருமான்
+
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+சொல்லாததை சொல்ல வைத்து சொல்லிசைக்கும் பெருமான்
+
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+பாடாததை பாட வைத்து பாட்டிசைக்கும் பெருமான்
+
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+கூடாததை கூட வைத்து கூத்தாடும் பெருமான்
+
+ஆடிடும் பெருமான் நடமாடிடும் பெருமான்
+
+சங்கரசிவ சங்கரசிவ சங்கரசிவ சம்போ
+சிவசங்கர சிவசங்கர சிவசங்கர சம்போ!`,
+    author: 'பாரம்பரிய சிவ பஜனை',
+    notes: '',
+    is_featured: true,
+    book_page_order: 101,
     status: 'published',
     created_at: COMMUNITY_BHAJAN_TIME,
     updated_at: COMMUNITY_BHAJAN_TIME,
