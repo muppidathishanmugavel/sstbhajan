@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <rect width="256" height="256" rx="36" fill="#5B1A18" />
+  <rect x="14" y="14" width="228" height="228" rx="26" stroke="#D9AF5B" stroke-width="3" />
+  <rect x="24" y="24" width="208" height="208" rx="18" stroke="#C6922C" stroke-width="1.2" stroke-dasharray="4 4" />
+
+  <!-- Temple Gopuram Arch -->
+  <path d="M128 38 L142 56 H114 Z" fill="#E9C87B" />
+  <path d="M96 62 Q128 46 160 62" stroke="#D9AF5B" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Traditional Lamp Flame (Deepam) -->
+  <path d="M128 66 C135 76 136 86 128 93 C120 86 121 76 128 66 Z" fill="#F8D878" />
+  <path d="M128 73 C131 79 131 85 128 89 C125 85 125 79 128 73 Z" fill="#FFF7D6" />
+  <path d="M108 98 H148 L141 107 H115 Z" fill="#D9AF5B" />
+
+  <!-- Open Devotional Book -->
+  <path d="M54 126 C78 118 104 120 128 134 C152 120 178 118 202 126 V186 C178 178 152 180 128 194 C104 180 78 178 54 186 Z" fill="#FBF6EC" stroke="#D9AF5B" stroke-width="3" />
+  <line x1="128" y1="134" x2="128" y2="194" stroke="#8C4A27" stroke-width="2.5" />
+
+  <!-- Subtle Page Lines -->
+  <path d="M68 142 Q94 137 116 146" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+  <path d="M68 156 Q94 151 116 160" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+  <path d="M68 170 Q94 165 116 174" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+  <path d="M188 142 Q162 137 140 146" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+  <path d="M188 156 Q162 151 140 160" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+  <path d="M188 170 Q162 165 140 174" stroke="#C6922C" stroke-width="2" stroke-linecap="round" />
+
+  <!-- SST BHAJAN Lettering -->
+  <text x="128" y="220" text-anchor="middle" fill="#F5DFAA" font-family="Georgia, serif" font-size="22" font-weight="bold" letter-spacing="2">SST BHAJAN</text>
+</svg>

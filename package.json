@@ -1,0 +1,32 @@
+{
+  "name": "sst-bhajan-digital-book",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SST BHAJAN - தமிழ் பக்திப் பாடல்கள் டிஜிட்டல் புத்தகம் (சங்கன்திரடு தேவர் சமுதாய அறக்கட்டளை)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "idb": "^8.0.2",
+    "lucide-react": "^0.475.0",
+    "mammoth": "^1.9.0",
+    "page-flip": "^2.0.7",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tesseract.js": "^6.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^0.21.1"
+  }
+}
