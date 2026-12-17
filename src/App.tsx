@@ -31,7 +31,7 @@ import {
 import { BookNavigation } from './components/BookNavigation';
 import { BookReader } from './components/BookReader';
 import { InstallReminderModal } from './components/InstallReminderModal';
-import { startDailyReminderScheduler } from './lib/notifications';
+import { isRunningAsInstalledPwa, startDailyReminderScheduler } from './lib/notifications';
 import { HomeCoverPage } from './pages/HomeCoverPage';
 import {
   AllSongsSearchPage,
@@ -78,7 +78,6 @@ export function App() {
   const deferredInstallPromptRef = useRef<BeforeInstallPromptEvent | null>(null);
   const [canInstallPwa, setCanInstallPwa] = useState(false);
   const [showInstallModal, setShowInstallModal] = useState(false);
-  const [savedSubscriberEmail, setSavedSubscriberEmail] = useState('');
 
   const refreshLocalMeta = useCallback(async () => {
     const [favs, bms, prog, searches, dls, outbox, synced] = await Promise.all([
@@ -108,24 +107,11 @@ export function App() {
 
   useEffect(() => {
     let mounted = true;
-    let promptTimer: number | undefined;
     const stopScheduler = startDailyReminderScheduler();
 
     (async () => {
       try {
         await refreshBookData();
-        const existingEmail = await getMetaLocal<string>('subscriber_email');
-        if (mounted && existingEmail) {
-          setSavedSubscriberEmail(existingEmail);
-        } else if (
-          mounted &&
-          typeof window !== 'undefined' &&
-          !window.sessionStorage.getItem('sst_bhajan_install_prompt_dismissed')
-        ) {
-          promptTimer = window.setTimeout(() => {
-            if (mounted) setShowInstallModal(true);
-          }, 1200);
-        }
         if (navigator.onLine) {
           await syncPendingOutbox();
           await refreshLocalMeta();
@@ -158,7 +144,6 @@ export function App() {
     return () => {
       mounted = false;
       stopScheduler();
-      if (promptTimer !== undefined) window.clearTimeout(promptTimer);
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleInstallPrompt);
@@ -273,6 +258,10 @@ export function App() {
   };
 
   const handleInstallPwa = async () => {
+    if (canInstallPwa && !isRunningAsInstalledPwa()) {
+      const accepted = await handleTriggerNativeInstall();
+      if (accepted) return;
+    }
     setShowInstallModal(true);
   };
 
@@ -304,6 +293,8 @@ export function App() {
             songs={songs}
             readingProgress={readingProgress}
             favouritesCount={favouriteIds.length}
+            showInstallButton={!isRunningAsInstalledPwa()}
+            onInstallApp={handleInstallPwa}
             onOpenBook={() => {
               if (songs.length > 0) {
                 openSongInReader(songs[0], 0);
@@ -403,7 +394,6 @@ export function App() {
           <OfflineBookPage
             isOnline={isOnline}
             categories={categories}
-            songs={songs}
             offlineDownloads={offlineDownloads}
             pendingOutboxCount={pendingOutboxCount}
             lastSyncedAt={lastSyncedAt}
@@ -494,17 +484,10 @@ export function App() {
       <InstallReminderModal
         isOpen={showInstallModal}
         canInstallPwa={canInstallPwa}
-        savedEmail={savedSubscriberEmail}
         onTriggerNativeInstall={handleTriggerNativeInstall}
+        onOpenSettings={() => handleNavigate('settings')}
         onClose={() => {
           setShowInstallModal(false);
-          if (typeof window !== 'undefined') {
-            window.sessionStorage.setItem('sst_bhajan_install_prompt_dismissed', '1');
-          }
-        }}
-        onRegistered={(email) => {
-          setSavedSubscriberEmail(email);
-          void refreshLocalMeta();
         }}
       />
     </div>

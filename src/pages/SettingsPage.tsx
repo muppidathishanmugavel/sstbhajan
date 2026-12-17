@@ -340,24 +340,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {canInstallPwa && !alreadyInstalled && (
+            {!alreadyInstalled && (
               <button
                 type="button"
-                onClick={() => void onTriggerNativeInstall()}
+                onClick={async () => {
+                  if (canInstallPwa) {
+                    const accepted = await onTriggerNativeInstall();
+                    if (accepted) return;
+                  }
+                  onOpenInstallRegisterModal();
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B1A18] hover:bg-[#461311] text-[#F8E7BD] text-xs sm:text-sm font-bold cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>செயலியை நிறுவுக</span>
+                <span>{canInstallPwa ? 'இப்போதே செயலியை நிறுவு' : 'நிறுவும் வழிமுறை'}</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={onOpenInstallRegisterModal}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#C6922C] bg-white hover:bg-[#FDF9F0] text-[#5B1A18] text-xs sm:text-sm font-bold cursor-pointer"
-            >
-              <Smartphone className="w-4 h-4 text-[#8C4A27]" />
-              <span>மின்னஞ்சல் & நிறுவல் விவரம் பதிவு</span>
-            </button>
           </div>
         </div>
       </div>

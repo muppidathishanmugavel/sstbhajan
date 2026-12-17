@@ -144,9 +144,7 @@ export const CollectionsPage: React.FC<{
             தெய்வ வாரியான புத்தகப் பகுதிகள்
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
-            {categories.map((cat) => {
-              const count = songs.filter((s) => s.category_id === cat.id).length;
-              return (
+            {categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
@@ -155,12 +153,11 @@ export const CollectionsPage: React.FC<{
                 >
                   <div>
                     <div className="font-tamil-serif font-bold text-[#5B1A18]">{cat.name_ta}</div>
-                    <div className="text-xs text-[#6E4E3A] mt-0.5">{count} பாடல்கள்</div>
+                    <div className="text-xs text-[#6E4E3A] mt-0.5">பாடல்கள் காண்க</div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-[#C6922C]" />
                 </button>
-              );
-            })}
+            ))}
           </div>
         </div>
 
@@ -278,9 +275,7 @@ export const CategoriesPage: React.FC<{
 
         {!activeCategory ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categories.map((cat, index) => {
-              const count = songs.filter((s) => s.category_id === cat.id).length;
-              return (
+            {categories.map((cat, index) => (
                 <div
                   key={cat.id}
                   className="p-5 rounded-2xl bg-[#FDF9F0] border border-[#C6922C]/55 hover:border-[#5B1A18] transition-all flex flex-col justify-between gap-4 shadow-sm"
@@ -293,9 +288,6 @@ export const CategoriesPage: React.FC<{
                     <div className="flex items-center justify-between mb-2">
                       <span className="w-9 h-9 rounded-full bg-[#5B1A18] text-[#F8E7BD] font-bold text-sm flex items-center justify-center">
                         {index + 1}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#F4EAD5] text-[#5B1A18] text-xs font-bold">
-                        {count} பாடல்கள்
                       </span>
                     </div>
                     <h2 className="font-tamil-serif text-lg font-bold text-[#5B1A18]">
@@ -328,8 +320,7 @@ export const CategoriesPage: React.FC<{
                     </button>
                   </div>
                 </div>
-              );
-            })}
+            ))}
           </div>
         ) : (
           <div>
@@ -448,10 +439,10 @@ export const AllSongsSearchPage: React.FC<{
             className="px-4 py-3 rounded-2xl border-2 border-[#C6922C]/60 bg-white text-sm font-medium text-[#3A1E14] focus:outline-none focus:border-[#5B1A18]"
             aria-label="கடவுள் வகை வடிகட்டி"
           >
-            <option value="all">அனைத்து தெய்வங்களும் ({songs.length})</option>
+            <option value="all">அனைத்து தெய்வங்களும்</option>
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
-                {cat.name_ta} ({songs.filter((s) => s.category_id === cat.id).length})
+                {cat.name_ta}
               </option>
             ))}
           </select>
@@ -491,10 +482,6 @@ export const AllSongsSearchPage: React.FC<{
         )}
 
         <TempleDivider />
-
-        <div className="text-xs sm:text-sm font-semibold text-[#6E4E3A] mb-3">
-          கண்டறியப்பட்ட பாடல்கள்: {filteredSongs.length}
-        </div>
 
         {filteredSongs.length === 0 ? (
           <div className="text-center py-12 bg-[#FDF9F0] rounded-2xl border border-dashed border-[#C6922C]">
@@ -576,7 +563,7 @@ export const FavouritesPage: React.FC<{
         <TempleDivider />
 
         <h2 className="font-tamil-serif text-lg font-bold text-[#5B1A18] mb-3">
-          பிடித்த பாடல்கள் ({favSongs.length})
+          பிடித்த பாடல்கள்
         </h2>
         {favSongs.length === 0 ? (
           <p className="text-sm text-[#6E4E3A] bg-[#FDF9F0] p-5 rounded-2xl border border-dashed border-[#C6922C]/60 mb-8">
@@ -599,7 +586,7 @@ export const FavouritesPage: React.FC<{
         )}
 
         <h2 className="font-tamil-serif text-lg font-bold text-[#5B1A18] mb-3">
-          புத்தகக்குறிகள் ({bookmarkedItems.length})
+          புத்தகக்குறிகள்
         </h2>
         {bookmarkedItems.length === 0 ? (
           <p className="text-sm text-[#6E4E3A] bg-[#FDF9F0] p-5 rounded-2xl border border-dashed border-[#C6922C]/60">

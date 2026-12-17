@@ -8,6 +8,7 @@ import {
   Heart,
   MessageSquarePlus,
   Search,
+  Smartphone,
   Sparkles,
 } from 'lucide-react';
 import type { AppRoute, Category, ReadingProgress, Song } from '../types';
@@ -18,6 +19,8 @@ interface HomeCoverPageProps {
   songs: Song[];
   readingProgress?: ReadingProgress;
   favouritesCount: number;
+  showInstallButton?: boolean;
+  onInstallApp?: () => void;
   onOpenBook: () => void;
   onContinueReading: () => void;
   onOpenSong: (song: Song) => void;
@@ -30,6 +33,8 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
   songs,
   readingProgress,
   favouritesCount,
+  showInstallButton = false,
+  onInstallApp,
   onOpenBook,
   onContinueReading,
   onOpenSong,
@@ -41,9 +46,6 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
     .slice(0, 6);
 
   const featuredSongs = songs.filter((s) => s.is_featured).slice(0, 4);
-
-  const countByCategory = (catId: string) =>
-    songs.filter((s) => s.category_id === catId).length;
 
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-10 pb-24 md:pb-12">
@@ -86,17 +88,24 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
                 <span>தொடர்ந்து படிக்க: {readingProgress.song_title}</span>
               </button>
             )}
+
+            {showInstallButton && onInstallApp && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#3A0E0D]/85 border-2 border-[#D9AF5B]/80 text-[#F8E7BD] hover:bg-[#4A1412] font-semibold text-sm sm:text-base transition-all cursor-pointer"
+              >
+                <Smartphone className="w-5 h-5 text-[#F8D878]" />
+                <span>செயலியை நிறுவு (Install)</span>
+              </button>
+            )}
           </div>
 
-          {/* Quick Book Stats */}
-          <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg pt-6 border-t border-[#D9AF5B]/30 text-center">
+          {/* Quick Book Stats (without total song count) */}
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-8 w-full max-w-sm pt-6 border-t border-[#D9AF5B]/30 text-center">
             <div>
               <div className="text-xl sm:text-2xl font-bold text-[#F8D878]">{categories.length}</div>
               <div className="text-xs text-[#E7CFA0]">தெய்வப் பிரிவுகள்</div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-bold text-[#F8D878]">{songs.length}</div>
-              <div className="text-xs text-[#E7CFA0]">பக்திப் பாடல்கள்</div>
             </div>
             <div>
               <div className="text-xl sm:text-2xl font-bold text-[#F8D878]">{favouritesCount}</div>
@@ -215,9 +224,7 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
         <TempleDivider />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {categories.map((cat, idx) => {
-            const count = countByCategory(cat.id);
-            return (
+          {categories.map((cat, idx) => (
               <button
                 key={cat.id}
                 type="button"
@@ -232,13 +239,12 @@ export const HomeCoverPage: React.FC<HomeCoverPageProps> = ({
                     <h3 className="font-tamil-serif font-bold text-sm sm:text-base text-[#5B1A18] truncate">
                       {cat.name_ta}
                     </h3>
-                    <p className="text-xs text-[#6E4E3A]">{count} பாடல்கள்</p>
+                    <p className="text-xs text-[#6E4E3A]">பாடல்கள் காண்க</p>
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-[#C6922C] shrink-0" />
               </button>
-            );
-          })}
+          ))}
         </div>
       </section>
 

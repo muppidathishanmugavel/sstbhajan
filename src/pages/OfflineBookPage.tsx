@@ -9,14 +9,13 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react';
-import type { Category, OfflineCategoryDownload, Song } from '../types';
+import type { Category, OfflineCategoryDownload } from '../types';
 import { formatTamilDate } from '../utils/tamil';
 import { TempleDivider } from '../components/BrandLogo';
 
 interface OfflineBookPageProps {
   isOnline: boolean;
   categories: Category[];
-  songs: Song[];
   offlineDownloads: OfflineCategoryDownload[];
   pendingOutboxCount: number;
   lastSyncedAt?: string;
@@ -30,7 +29,6 @@ interface OfflineBookPageProps {
 export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
   isOnline,
   categories,
-  songs,
   offlineDownloads,
   pendingOutboxCount,
   lastSyncedAt,
@@ -51,9 +49,9 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
     setStatusMessage('');
     setErrorMessage('');
     try {
-      const res = await onDownloadAll();
+      await onDownloadAll();
       setStatusMessage(
-        `${res.count} பாடல்கள் வெற்றிகரமாக ஆஃப்லைன் புத்தகத்தில் சேமிக்கப்பட்டன. இனி இணையம் இல்லாமலும் படிக்கலாம் மற்றும் தேடலாம்.`
+        'அனைத்து பாடல்களும் வெற்றிகரமாக ஆஃப்லைன் புத்தகத்தில் சேமிக்கப்பட்டன. இனி இணையம் இல்லாமலும் படிக்கலாம் மற்றும் தேடலாம்.'
       );
     } catch {
       setErrorMessage('அனைத்து பாடல்களையும் பதிவிறக்குவதில் சிக்கல் ஏற்பட்டது.');
@@ -67,8 +65,8 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
     setStatusMessage('');
     setErrorMessage('');
     try {
-      const res = await onDownloadCategory(catId);
-      setStatusMessage(`“${name}” பிரிவின் ${res.count} பாடல்கள் ஆஃப்லைனில் சேமிக்கப்பட்டன.`);
+      await onDownloadCategory(catId);
+      setStatusMessage(`“${name}” பிரிவுப் பாடல்கள் ஆஃப்லைனில் சேமிக்கப்பட்டன.`);
     } catch {
       setErrorMessage('பிரிவுப் பாடல்களைப் பதிவிறக்குவதில் பிழை ஏற்பட்டது.');
     } finally {
@@ -152,7 +150,7 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
             <div>
               <h2 className="font-tamil-serif text-xl font-bold">முழு புத்தகப் பதிவிறக்கம்</h2>
               <p className="text-xs sm:text-sm text-[#E7CFA0] mt-1">
-                தற்போது சாதனத்தில் சேமிக்கப்பட்டுள்ள பாடல்கள்: <strong>{songs.length}</strong>
+                அனைத்து தெய்வப் பாடல்களையும் இணையம் இன்றிப் படிக்க உங்கள் சாதனத்தில் சேமிக்கலாம்.
               </p>
               {allDownloadRecord && (
                 <p className="text-xs text-[#F8D878] mt-1">
@@ -203,8 +201,8 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
                 <Smartphone className="w-4 h-4" />
                 <span>
                   {canInstallPwa
-                    ? 'செயலியாக நிறுவுக (PWA)'
-                    : 'செயலி நிறுவல் & மின்னஞ்சல் பதிவு'}
+                    ? 'இப்போதே செயலியாக நிறுவு (Install)'
+                    : 'அலைபேசியில் நிறுவும் வழிமுறை'}
                 </span>
               </button>
 
@@ -232,7 +230,6 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {categories.map((cat) => {
             const dl = offlineDownloads.find((d) => d.category_id === cat.id);
-            const countInLocal = songs.filter((s) => s.category_id === cat.id).length;
             return (
               <div
                 key={cat.id}
@@ -243,8 +240,7 @@ export const OfflineBookPage: React.FC<OfflineBookPageProps> = ({
                     {cat.name_ta}
                   </div>
                   <div className="text-xs text-[#6E4E3A] mt-0.5">
-                    {countInLocal} பாடல்கள்
-                    {dl ? ` • சேமித்தது (${formatTamilDate(dl.downloaded_at)})` : ''}
+                    {dl ? `சேமித்தது (${formatTamilDate(dl.downloaded_at)})` : 'ஆஃப்லைனில் சேமிக்கத் தயார்'}
                   </div>
                 </div>
                 <button
